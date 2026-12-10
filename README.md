@@ -2,28 +2,50 @@
 
 ![Hyperspawner](docs/media/banner.png)
 
-An unofficial [Satisfactory](https://www.satisfactorygame.com/) testing mod. The **Item Spawner** puts any solid item on its belt at the rate you type in, up to 240,000 items a minute, or as fast as the belt takes them; the **Fluid Spawner** does the same for any liquid or gas in a pipe. The **Item Sink** and **Fluid Sink** take everything they're given, or up to a limit, and show the rate they measure. It keeps up with [Hyperbelt](https://github.com/josh-tf/hyperbelt) belts (up to the Flux's 240,000 a minute) and [Teleport Logistics](https://github.com/josh-tf/teleport-logistics) inputs.
+An unofficial [Satisfactory](https://www.satisfactorygame.com/) testing mod. Spawners put any item on a belt, or any fluid in a pipe, at a rate you type in: up to 240,000 items a minute, or as fast as the belt or pipe takes them. Sinks take everything they're given, or up to a limit, and show the rate they measure. Made for testing fast logistics such as [Hyperbelt](https://github.com/josh-tf/hyperbelt) and [Teleport Logistics](https://github.com/josh-tf/teleport-logistics). Get it from [GitHub releases](https://github.com/josh-tf/hyperspawner/releases/latest).
 
 Built for Satisfactory 1.2.6 (CL520140) with SML 3.12.1. Windows client, plus Windows and Linux dedicated servers.
 
-## What you get
-
 <img alt="Hyper Item Spawner, Hyper Fluid Spawner, Hyper Item Sink and Hyper Fluid Sink, with what each moves" src="docs/media/lineup.png" width="860">
 
-All four are in the build menu under **Production > Spawners**, free and unlocked from the start.
+## Get started
 
-## Use
+1. Build menu > **Production** > **Spawners**. All four buildings are free and unlocked in every save.
+2. Connect a belt or pipe to the port on the front.
+3. Use the building (the interact key) to set it up:
+   - **Spawners:** pick an item or fluid, type a rate and press **Set**. A rate of 0 means as fast as the belt or pipe takes it.
+   - **Sinks:** type a limit, or 0 for no limit. The window shows the rate it's taking, updated every 3 seconds, and the total since it was built.
+4. The interact key, Esc or the × closes the window. Look at a building to see what it's doing.
 
-1. Build menu > Organization > Storage > **Item Spawner**. It's free and unlocked in every save.
-2. Connect a belt to its output (the storage container's output side).
-3. Press the interact key on it, pick an item, type a rate and press **Set**. A rate of 0 means as fast as the belt takes.
+| Building | Moves | Rate |
+| --- | --- | --- |
+| Hyper Item Spawner | any solid item, onto a belt | up to 240,000 a minute, or as fast as the belt takes |
+| Hyper Fluid Spawner | any liquid or gas, into a pipe | m³ a minute, or as fast as the pipe takes (600 on a Mk.2 pipe) |
+| Hyper Item Sink | whatever its belt brings | everything, or up to a limit |
+| Hyper Fluid Sink | whatever its pipe brings | everything, or up to a limit |
 
-Every player can change any spawner. The setting is saved with the game.
+Rates are counted against game time, so a spawner set to 240,000 delivers 240,000 a minute, not a little under. Any player can change any building, and settings are saved with the game.
 
-## Build
+[Report a problem](https://github.com/josh-tf/hyperspawner/issues)
+
+Use the same mod version on host and clients, and keep a backup of saves you test with.
+
+## See also
+
+**[Hyperbelt](https://ficsit.app/mod/Hyperbelt)** ([GitHub](https://github.com/josh-tf/hyperbelt)): six tiers of belt and lift plus the Flux, up to 240,000 items a minute without losing items.
+
+**[Teleport Logistics](https://ficsit.app/mod/TeleportLogistics)** ([GitHub](https://github.com/josh-tf/teleport-logistics)): send items and fluids between distant factories over named routes, and travel between your outposts.
+
+## Development
 
 ```sh
-systemd-run --user --scope -p MemoryHigh=16G -p MemoryMax=18G -p MemorySwapMax=2G bash scripts/build.sh
+bash scripts/build.sh
 ```
 
-`scripts/build.sh --editor-only` compiles the Linux editor build only (about 2 minutes), to check the code.
+`scripts/build.sh --editor-only` compiles the Linux editor build only (about 2 minutes), to check the code. The build imports the models and icons with `scripts/make-assets.py`.
+
+The models come from `scripts/generate-models-blender.py` and the build-menu icons from `scripts/render-icons-blender.py` (Blender 4.3, headless). The banner, logo, lineup and mod icon come from `scripts/make-art.py`.
+
+## Credits
+
+The stock belt and pipe connectors on the models come from the [Satisfactory Modeling Tools](assets/vendor/Satisfactory_ModelingTools/ATTRIBUTION.md), and the model and icon scripts started from [Teleport Logistics](https://github.com/josh-tf/teleport-logistics)' own ([provenance](assets/PROVENANCE.md)). Art is set in Open Sans ([licence](assets/vendor/OpenSans/LICENSE.txt)). Satisfactory and FICSIT belong to Coffee Stain.
