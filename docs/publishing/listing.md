@@ -1,0 +1,39 @@
+<img alt="Hyperspawner" src="https://raw.githubusercontent.com/josh-tf/hyperspawner/main/docs/media/banner.png" width="860">
+
+**Test fast belts and pipes without building a factory to feed them.**
+
+Spawners put any item on a belt, or any fluid in a pipe, at a rate you type in: up to 240,000 items a minute, or as fast as the belt or pipe takes them. Sinks take everything they're given, or up to a limit, and show the rate they measure. A testing mod, made for checking logistics such as [Hyperbelt](https://ficsit.app/mod/Hyperbelt) and [Teleport Logistics](https://ficsit.app/mod/TeleportLogistics) at full speed.
+
+## What you get
+
+<img alt="Hyper Item Spawner, Hyper Fluid Spawner, Hyper Item Sink and Hyper Fluid Sink, with what each moves" src="https://raw.githubusercontent.com/josh-tf/hyperspawner/main/docs/media/lineup.png" width="860">
+
+- **Hyper Item Spawner:** any solid item onto a belt, up to 240,000 a minute, or as fast as the belt takes it. Rates are counted against game time, so 240,000 delivers 240,000.
+- **Hyper Fluid Spawner:** any liquid or gas into a pipe, in m³ a minute, or as fast as the pipe takes it.
+- **Hyper Item Sink** and **Hyper Fluid Sink:** take everything, or up to a limit you type in, and show the rate they're taking and the total since they were built.
+
+All four are free and unlocked from the start, in the build menu under **Production > Spawners**.
+
+## Quick start
+
+1. Build one from **Production > Spawners** and connect a belt or pipe to the port on the front.
+2. Use it (the interact key). On a spawner, pick an item or fluid, type a rate and press **Set**; 0 means as fast as the belt or pipe takes. On a sink, type a limit, or 0 for none.
+3. Look at it to see what it's doing. The interact key, Esc or the × closes the window.
+
+## Compatibility
+
+Built for Satisfactory 1.2.6 (CL520140) with SML 3.12.1. Windows client, plus Windows and Linux dedicated servers; use the same mod version on host and clients. Works alongside [Hyperbelt](https://ficsit.app/mod/Hyperbelt) and [Teleport Logistics](https://ficsit.app/mod/TeleportLogistics). Beta: keep a backup of saves you test with.
+
+## Learn more
+
+[Source](https://github.com/josh-tf/hyperspawner) · [Report a problem](https://github.com/josh-tf/hyperspawner/issues)
+
+## See also
+
+**[Hyperbelt](https://ficsit.app/mod/Hyperbelt)** ([GitHub](https://github.com/josh-tf/hyperbelt)): six tiers of belt and lift plus the Flux, up to 240,000 items a minute without losing items.
+
+**[Teleport Logistics](https://ficsit.app/mod/TeleportLogistics)** ([GitHub](https://github.com/josh-tf/teleport-logistics)): send items and fluids between distant factories over named routes, and travel between your outposts.
+
+## Credits
+
+The stock belt and pipe connectors on the models come from the Satisfactory Modeling Tools. Satisfactory and FICSIT belong to Coffee Stain; this is an unofficial mod.
