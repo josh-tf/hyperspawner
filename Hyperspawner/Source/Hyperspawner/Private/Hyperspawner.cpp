@@ -45,6 +45,26 @@ IMPLEMENT_MODULE(FDefaultGameModuleImpl, Hyperspawner);
 
 namespace
 {
+// The game's port calls (Factory_PushPipeOutput / Factory_PullPipeInput) move at most FFluidBox::DEFAULT_FLOW_LIMIT × dt
+// (600 m³/min) whatever the port's own limit, so open the port box up and stretch dt to match, as Teleport Logistics does.
+// 2,000 m³/s is 120,000 m³/min, twice the fastest Hyperpipe, so the pipe sets the pace.
+constexpr float PortFlowLimit = 2000.f;
+constexpr float PipeDtScale = PortFlowLimit / FFluidBox::DEFAULT_FLOW_LIMIT;
+// Litres a tick a port may move: PortFlowLimit at 20 Hz.
+constexpr int64 PortTickLitres = int64(PortFlowLimit * 1000 / 20);
+
+// One call moves at most the port box's free space, so the box has to hold a tick at full rate (the stock one is a few
+// m³). Call after Super::BeginPlay, which sets the box up; a loaded save restores the old size. Measured 2026-12-10 on
+// the dedicated server: 59,999 m³/min through a Hyperpipes Mk.6 run, and 300 when set to 300.
+void OpenPort(UFGPipeConnectionFactory *Pipe)
+{
+    if (FFluidBox *Box = Pipe ? Pipe->GetFluidBox() : nullptr)
+    {
+        Box->FlowLimit = PortFlowLimit;
+        Box->MaxContent = FMath::Max(Box->MaxContent, 150.f);
+    }
+}
+
 // The build-menu icon rendered from our model, or the stock container / tank icon if it isn't there.
 UTexture2D *HyperIcon(const TCHAR *Name, int32 Size, bool bFluid)
 {
@@ -342,17 +362,18 @@ void AHyperspawnerFluid::BeginPlay()
     mHasFactory_GrabOutput = mHasFactory_PeekOutput = false;
     mHasFactory_PushPipeOutput = true;
     mHasPipeOutput = true;
+    OpenPort(Pipe);
 }
 
 void AHyperspawnerFluid::Factory_PushPipeOutput_Implementation(float Dt)
 {
     if (!HasAuthority() || !Item || !Pipe)
         return;
-    // Litres. Unlimited offers 10 m³ a tick, more than a pipe takes; the pipe takes what fits and says how much.
-    const int64 Want = Budget(10000);
+    // Litres. Unlimited offers a full tick at the port's limit; the pipe takes what fits and says how much.
+    const int64 Want = Budget(PortTickLitres);
     if (Want <= 0)
         return;
-    const int32 Pushed = Pipe->Factory_PushPipeOutput(Dt, FInventoryStack(int32(Want), Item));
+    const int32 Pushed = Pipe->Factory_PushPipeOutput(Dt * PipeDtScale, FInventoryStack(int32(Want), Item));
     if (Pushed > 0)
         Moved(Pushed);
 }
@@ -423,15 +444,16 @@ void AHyperspawnerFluidSink::BeginPlay()
     mHasFactory_GrabOutput = mHasFactory_PeekOutput = false;
     mHasFactory_PullPipeInput = true;
     mHasPipeInput = true;
+    OpenPort(Pipe);
 }
 
 void AHyperspawnerFluidSink::Factory_PullPipeInput_Implementation(float Dt)
 {
     if (!HasAuthority() || !Pipe)
         return;
-    const int64 Want = Budget(10000); // litres; more than a pipe brings in a tick
+    const int64 Want = Budget(PortTickLitres); // litres
     FInventoryStack Pulled;
-    if (Want > 0 && Pipe->Factory_PullPipeInput(Dt, Pulled, nullptr, int32(Want)) && Pulled.NumItems > 0)
+    if (Want > 0 && Pipe->Factory_PullPipeInput(Dt * PipeDtScale, Pulled, nullptr, int32(Want)) && Pulled.NumItems > 0)
         Moved(Pulled.NumItems);
 }
 
