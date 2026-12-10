@@ -1,0 +1,22 @@
+{
+  "FileVersion": 3,
+  "Version": 0,
+  "VersionName": "0.1.0",
+  "SemVersion": "0.1.0",
+  "FriendlyName": "Hyperspawner",
+  "Description": "Testing buildings that put any item on a belt (up to 240,000 a minute) or any fluid into a pipe at the rate you type in. Made for testing Hyperbelt and Teleport Logistics.",
+  "CreatedBy": "josh-tf",
+  "CreatedByURL": "https://github.com/josh-tf",
+  "Category": "Logistics",
+  "CanContainContent": true,
+  "EnabledByDefault": true,
+  "IsBetaVersion": true,
+  "GameVersion": ">=520140",
+  "AcceptsAnyRemoteVersion": false,
+  "Modules": [
+    { "Name": "Hyperspawner", "Type": "Runtime", "LoadingPhase": "PostDefault" }
+  ],
+  "Plugins": [
+    { "Name": "SML", "Enabled": true, "SemVersion": "^3.12.1" }
+  ]
+}

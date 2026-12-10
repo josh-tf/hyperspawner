@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Builds Hyperspawner for the Windows client and the Windows and Linux dedicated servers, merged into one zip, with the
+# toolchain in ~/development/satisfactory/.toolchains (see Teleport Logistics' scripts/build-linux.sh).
+# Run it inside a memory-capped scope, as Teleport Logistics' build notes say.
+set -euo pipefail
+ulimit -c 0
+root=$(cd "$(dirname "$0")/.." && pwd)
+plugin=Hyperspawner
+T=${TOOLCHAINS:-$HOME/development/satisfactory/.toolchains}
+project="$T/sml-project/FactoryGame.uproject"
+engine="$T/UnrealEngineCSS"
+export WINEDEBUG=-all UE_WINE_MSVC="$T/msvc"
+dest="$T/sml-project/Mods/$plugin"
+rm -rf "$dest"
+cp -a "$root/$plugin" "$dest"
+bash "$engine/Engine/Build/BatchFiles/Linux/Build.sh" FactoryEditor Linux Development "-Project=$project" -WaitMutex -MaxParallelActions=8
+[[ ${1:-} == --editor-only ]] && exit 0
+# The models: imported fresh every build, so nothing stale is cooked.
+rm -rf "$dest/Content"
+mkdir -p "$dest/Content"
+"$engine/Engine/Binaries/Linux/UnrealEditor-Cmd" "$project" -run=pythonscript "-script=$root/scripts/make-assets.py" \
+    -unattended -nosplash -nullrhi -DDC-ForceMemoryCache
+for asset in Models/SM_HyperspawnerItem Models/SM_HyperspawnerFluid Models/SM_HyperspawnerItemSink Models/SM_HyperspawnerFluidSink Icons/T_HyperspawnerItemSink_256; do
+    [[ -f "$dest/Content/$asset.uasset" ]] || { echo "Missing generated asset: $asset" >&2; exit 1; }
+done
+bash "$engine/Engine/Build/BatchFiles/RunUAT.sh" "-ScriptsForProject=$project" PackagePlugin "-project=$project" \
+    -DLCName=$plugin -clientconfig=Shipping -serverconfig=Shipping -utf8output -build -nocompileeditor \
+    -ubtargs=-MaxParallelActions=8 -platform=Win64 -server -serverplatform=Win64+Linux -merge
+version=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["SemVersion"])' "$root/$plugin/$plugin.uplugin")
+archived="$T/sml-project/Saved/ArchivedPlugins/$plugin"
+mkdir -p "$root/dist"
+cp "$archived/$plugin.zip" "$root/dist/$plugin-$version.zip"
+for platform in Windows WindowsServer LinuxServer; do
+    cp "$archived/$plugin-$platform.zip" "$root/dist/$plugin-$version-$platform.zip"
+done
+ls -l "$root/dist"
