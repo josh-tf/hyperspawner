@@ -1,7 +1,9 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "Buildables/FGBuildableFactory.h"
+#include "FGBuildCategory.h"
 #include "FGBuildSubCategory.h"
+#include "Configuration/ModConfiguration.h"
 #include "FGRecipe.h"
 #include "FGRemoteCallObject.h"
 #include "FGSchematic.h"
@@ -146,6 +148,25 @@ class HYPERSPAWNER_API AHyperspawnerFluid : public AHyperspawnerBuilding
     TObjectPtr<class UFGPipeConnectionFactory> Pipe;
 };
 
+/** The shared "Hyper" build menu tab (pause menu > Mods > Hyperspawner). Hyperbelt and Hyperpipes define the same tab;
+ *  all three use the first one loaded (see HyperTab in Hyperspawner.cpp), so one tab holds whichever are installed. */
+UCLASS()
+class HYPERSPAWNER_API UHyperspawnerHyperCategory : public UFGBuildCategory
+{
+    GENERATED_BODY()
+  public:
+    UHyperspawnerHyperCategory();
+};
+
+/** Client-side preferences (pause menu > Mods): where the build menu shows the spawners and sinks. */
+UCLASS()
+class HYPERSPAWNER_API UHyperspawnerConfig : public UModConfiguration
+{
+    GENERATED_BODY()
+  public:
+    UHyperspawnerConfig();
+};
+
 /** "Spawners", the build menu row under Production that holds both. */
 UCLASS()
 class HYPERSPAWNER_API UHyperspawnerSubCategory : public UFGBuildSubCategory
@@ -246,6 +267,12 @@ class HYPERSPAWNER_API UHyperspawnerGameInstanceModule : public UGameInstanceMod
     GENERATED_BODY()
   public:
     UHyperspawnerGameInstanceModule();
+    virtual void DispatchLifecycleEvent(ELifecyclePhase Phase) override;
+
+  private:
+    /** Applies the "Show in the Hyper tab" setting; bound to its change so the build menu follows at once. */
+    UFUNCTION()
+    void PlaceInMenu();
 };
 UCLASS()
 class HYPERSPAWNER_API UHyperspawnerWorldModule : public UGameWorldModule

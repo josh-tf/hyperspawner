@@ -10,7 +10,7 @@ Built for Satisfactory 1.2.6 (CL520140) with SML 3.12.1. Windows client, plus Wi
 
 ## Get started
 
-1. Build menu > **Production** > **Spawners**. All four buildings are free and unlocked in every save.
+1. Build menu > **Production** > **Spawners**. All four buildings are free and unlocked in every save. Prefer them in one place? Pause menu > **Mods** > **Hyperspawner** > **Show in the Hyper build menu tab** moves them to their own **Hyper** tab, shared with Hyperbelt and Hyperpipes when installed.
 2. Connect a belt or pipe to the port on the front.
 3. Use the building (the interact key) to set it up:
    - **Spawners:** pick an item or fluid, type a rate and press **Set**. A rate of 0 means as fast as the belt or pipe takes it.

@@ -20,7 +20,7 @@ rm -rf "$dest/Content"
 mkdir -p "$dest/Content"
 "$engine/Engine/Binaries/Linux/UnrealEditor-Cmd" "$project" -run=pythonscript "-script=$root/scripts/make-assets.py" \
     -unattended -nosplash -nullrhi -DDC-ForceMemoryCache
-for asset in Models/SM_HyperspawnerItem Models/SM_HyperspawnerFluid Models/SM_HyperspawnerItemSink Models/SM_HyperspawnerFluidSink Icons/T_HyperspawnerItemSink_256; do
+for asset in Models/SM_HyperspawnerItem Models/SM_HyperspawnerFluid Models/SM_HyperspawnerItemSink Models/SM_HyperspawnerFluidSink Icons/T_HyperspawnerItemSink_256 Icons/T_HyperCategory_128; do
     [[ -f "$dest/Content/$asset.uasset" ]] || { echo "Missing generated asset: $asset" >&2; exit 1; }
 done
 bash "$engine/Engine/Build/BatchFiles/RunUAT.sh" "-ScriptsForProject=$project" PackagePlugin "-project=$project" \

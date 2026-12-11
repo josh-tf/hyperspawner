@@ -12,7 +12,7 @@ Spawners put any item on a belt, or any fluid in a pipe, at a rate you type in: 
 - **Hyper Fluid Spawner:** any liquid or gas into a pipe, in m³ a minute, or as fast as the pipe takes it.
 - **Hyper Item Sink** and **Hyper Fluid Sink:** take everything, or up to a limit you type in, and show the rate they're taking and the total since they were built.
 
-All four are free and unlocked from the start, in the build menu under **Production > Spawners**.
+All four are free and unlocked from the start, in the build menu under **Production > Spawners**. Prefer them in one place? Pause menu > **Mods** > **Hyperspawner** > **Show in the Hyper build menu tab** moves them to their own **Hyper** tab, shared with Hyperbelt and Hyperpipes when installed.
 
 ## Quick start
 

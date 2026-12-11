@@ -1,8 +1,8 @@
 {
   "FileVersion": 3,
   "Version": 0,
-  "VersionName": "0.1.1",
-  "SemVersion": "0.1.1",
+  "VersionName": "0.1.2",
+  "SemVersion": "0.1.2",
   "FriendlyName": "Hyperspawner",
   "Description": "Testing buildings that put any item on a belt (up to 240,000 a minute) or any fluid into a pipe at the rate you type in. Made for testing Hyperbelt and Teleport Logistics.",
   "CreatedBy": "josh-tf",

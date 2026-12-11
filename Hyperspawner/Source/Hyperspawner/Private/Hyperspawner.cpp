@@ -1,4 +1,11 @@
 #include "Hyperspawner.h"
+#include "Brushes/SlateImageBrush.h"
+#include "Configuration/ConfigManager.h"
+#include "Configuration/Properties/ConfigPropertyBool.h"
+#include "Configuration/Properties/ConfigPropertySection.h"
+#include "Configuration/Properties/WidgetExtension/CP_Section.h"
+#include "Engine/GameInstance.h"
+#include "UObject/ConstructorHelpers.h"
 
 #include "Brushes/SlateColorBrush.h"
 #include "Brushes/SlateImageBrush.h"
@@ -78,6 +85,26 @@ UTexture2D *HyperIcon(const TCHAR *Name, int32 Size, bool bFluid)
 }
 
 const TCHAR *ProductionPath = TEXT("/Game/FactoryGame/Interface/UI/InGame/BuildMenu/BuildCategories/BC_Production.BC_Production_C");
+
+// The shared Hyper build menu tab. Hyperbelt, Hyperpipes and Hyperspawner each define one and each takes the first of
+// these that is loaded, so every installed mod lands in the same tab. Keep this list the same in all three mods.
+constexpr float HyperTabPriority = 3.5f;  // between Logistics (3) and Organization (4)
+const TCHAR *const HyperTabKey = TEXT("HyperTab");
+UClass *HyperTab()
+{
+    for (const TCHAR *Path : {TEXT("/Script/Hyperbelt.HyperbeltHyperCategory"), TEXT("/Script/Hyperpipes.HyperpipesHyperCategory"),
+                              TEXT("/Script/Hyperspawner.HyperspawnerHyperCategory")})
+        if (UClass *Tab = FindObject<UClass>(nullptr, Path))
+            return Tab;
+    return UHyperspawnerHyperCategory::StaticClass();
+}
+UConfigPropertyBool *HyperTabSetting(const UGameInstance *Instance)
+{
+    auto *Manager = Instance ? Instance->GetSubsystem<UConfigManager>() : nullptr;
+    auto *Root = Manager ? Manager->GetConfigurationRootSection(FConfigId{TEXT("Hyperspawner"), FString()}) : nullptr;
+    auto *Found = Root ? Root->SectionProperties.Find(HyperTabKey) : nullptr;
+    return Found ? Cast<UConfigPropertyBool>(*Found) : nullptr;
+}
 
 // Items a spawner may make: solids for a belt, or liquids and gases for a pipe, with a name and an icon (which leaves
 // out internal classes).
@@ -567,10 +594,71 @@ void AHyperspawnerSubsystem::Unlock()
                                        ESchematicUnlockFlags::Force | ESchematicUnlockFlags::SuppressNarrativeMessages | ESchematicUnlockFlags::BlockTelemetry);
 }
 
+UHyperspawnerHyperCategory::UHyperspawnerHyperCategory()
+{
+    mDisplayName = NSLOCTEXT("Hyperspawner", "HyperTab", "Hyper");
+    mMenuPriority = HyperTabPriority;
+    if (auto *Texture = LoadObject<UTexture2D>(nullptr, TEXT("/Hyperspawner/Icons/T_HyperCategory_128.T_HyperCategory_128"), nullptr, LOAD_NoWarn))
+        mCategoryIcon = FSlateImageBrush(Texture, FVector2D(128, 128));
+}
+
+UHyperspawnerConfig::UHyperspawnerConfig()
+{
+    ConfigId = FConfigId{TEXT("Hyperspawner"), FString()};
+    DisplayName = NSLOCTEXT("Hyperspawner", "ConfigName", "Hyperspawner");
+    Description = NSLOCTEXT("Hyperspawner", "ConfigDescription", "Your own game's preferences; they change nothing for other players.");
+    // SML only draws its Blueprint property classes (the native ones draw an empty panel), as Teleport Logistics found.
+    static ConstructorHelpers::FClassFinder<UConfigPropertySection> SectionClass(TEXT("/SML/Interface/UI/Menu/Mods/ConfigProperties/BP_ConfigPropertySection"));
+    static ConstructorHelpers::FClassFinder<UConfigPropertyBool> BoolClass(TEXT("/SML/Interface/UI/Menu/Mods/ConfigProperties/BP_ConfigPropertyBool"));
+    auto *Section = Cast<UConfigPropertySection>(CreateDefaultSubobject(TEXT("RootSection"), UConfigPropertySection::StaticClass(),
+                                                                         SectionClass.Succeeded() ? SectionClass.Class.Get() : UConfigPropertySection::StaticClass(), true, false));
+    if (auto *Layout = Cast<UCP_Section>(Section))
+        Layout->WidgetType = ECP_SectionWidgetType::CPS_Vertical;
+    auto *Tab = Cast<UConfigPropertyBool>(CreateDefaultSubobject(TEXT("HyperTab"), UConfigPropertyBool::StaticClass(),
+                                                                  BoolClass.Succeeded() ? BoolClass.Class.Get() : UConfigPropertyBool::StaticClass(), true, false));
+    Tab->DisplayName = NSLOCTEXT("Hyperspawner", "HyperTabName", "Show in the Hyper build menu tab");
+    Tab->Tooltip = NSLOCTEXT("Hyperspawner", "HyperTabTip",
+                             "Off: the spawners and sinks sit in the Production tab, in their own Spawners row.\n\nOn: they move to their own "
+                             "Hyper tab, which Hyperbelt and Hyperpipes share when installed.");
+    Tab->DefaultValue = Tab->Value = false;
+    Section->SectionProperties.Add(HyperTabKey, Tab);
+    RootSection = Section;
+}
+
 UHyperspawnerGameInstanceModule::UHyperspawnerGameInstanceModule()
 {
     bRootModule = true;
     RemoteCallObjects.Add(UHyperspawnerRemoteCallObject::StaticClass());
+    ModConfigurations.Add(UHyperspawnerConfig::StaticClass());
+}
+
+void UHyperspawnerGameInstanceModule::DispatchLifecycleEvent(ELifecyclePhase Phase)
+{
+    Super::DispatchLifecycleEvent(Phase);
+    if (Phase != ELifecyclePhase::POST_INITIALIZATION)
+        return;
+    // Every mod's tab class exists by now, so HyperTab() picks the same one in all three.
+    if (auto *Tab = HyperTabSetting(GetGameInstance()))
+        Tab->OnPropertyValueChanged.AddUniqueDynamic(this, &UHyperspawnerGameInstanceModule::PlaceInMenu);
+    PlaceInMenu();
+}
+
+void UHyperspawnerGameInstanceModule::PlaceInMenu()
+{
+    const UConfigPropertyBool *Setting = HyperTabSetting(GetGameInstance());
+    const bool InTab = Setting && Setting->Value;
+    // The descriptors' and the row's fields are protected, so set them by reflection, as Hyperbelt copies the vanilla ones.
+    static FClassProperty *Category = CastField<FClassProperty>(UFGItemDescriptor::StaticClass()->FindPropertyByName(TEXT("mCategory")));
+    static FFloatProperty *Priority = CastField<FFloatProperty>(UFGCategory::StaticClass()->FindPropertyByName(TEXT("mMenuPriority")));
+    UClass *Where = InTab ? HyperTab() : LoadClass<UFGCategory>(nullptr, ProductionPath);
+    for (UClass *Descriptor : {UHyperspawnerDescriptor::StaticClass(), UHyperspawnerFluidDescriptor::StaticClass(),
+                               UHyperspawnerItemSinkDescriptor::StaticClass(), UHyperspawnerFluidSinkDescriptor::StaticClass()})
+        if (Category && Where)
+            Category->SetObjectPropertyValue_InContainer(Descriptor->GetDefaultObject(), Where);
+    // Inline: after Production's own rows. In the Hyper tab: after Hyperbelt's (1, 2) and Hyperpipes' (3) sections.
+    if (Priority)
+        Priority->SetPropertyValue_InContainer(GetMutableDefault<UHyperspawnerSubCategory>(), InTab ? 4.f : 100.f);
+    UE_LOG(LogHyperspawner, Display, TEXT("Build menu: %s (tab %s)"), InTab ? TEXT("Hyper tab") : TEXT("inline"), *GetNameSafe(HyperTab()));
 }
 
 UHyperspawnerWorldModule::UHyperspawnerWorldModule()

@@ -98,6 +98,10 @@ for name in models:
         task.replace_existing = True
         task.save = True
         icon_tasks.append(task)
+icon_tasks.append(unreal.AssetImportTask())  # the shared Hyper build menu tab (make-art.py)
+icon_tasks[-1].filename = str(icons / "T_HyperCategory_128.png")
+icon_tasks[-1].destination_path = "/Hyperspawner/Icons"
+icon_tasks[-1].automated = icon_tasks[-1].replace_existing = icon_tasks[-1].save = True
 tools.import_asset_tasks(icon_tasks)
 for task in icon_tasks:
     icon = unreal.EditorAssetLibrary.load_asset("/Hyperspawner/Icons/" + Path(task.filename).stem)
