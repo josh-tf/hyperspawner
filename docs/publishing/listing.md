@@ -28,6 +28,8 @@ Built for Satisfactory 1.2.6 (CL520140) with SML 3.12.1. Windows client, plus Wi
 
 [Source](https://github.com/josh-tf/hyperspawner) · [Report a problem](https://github.com/josh-tf/hyperspawner/issues)
 
+Got an idea for a mod? Email me at `satisfactory (at) josh.tf` and I'll look into it.
+
 ## See also
 
 **[Hyperbelt](https://ficsit.app/mod/Hyperbelt)** ([GitHub](https://github.com/josh-tf/hyperbelt)): six tiers of belt and lift plus the Flux, up to 240,000 items a minute without losing items.
