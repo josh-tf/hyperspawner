@@ -1,9 +1,8 @@
 """Render transparent 512 px building icons from Hyperspawner's OBJ models (copied from Teleport Logistics' renderer).
 
 Satisfactory building descriptors use model captures rather than flat symbols. This
-script mirrors Coffee Stain's documented icon setup: three-point lighting and a
-perspective camera standing in for their CineCameraActor. Depth of field is omitted
-deliberately, since at building scale the whole mesh sits inside the focal depth.
+script uses the camera measured from the game's own building icons, with lighting
+matched to them, so the two sit side by side in the build menu.
 The 256 px variants are produced with Lanczos resampling by make-art.py.
 """
 
@@ -102,6 +101,23 @@ def configure_material(value):
         links.new(colour, shader.inputs["Base Color"])
         shader.inputs["Metallic"].default_value = 0.34 if name != "screen" else 0.0
         shader.inputs["Roughness"].default_value = 0.40 if name != "screen" else 0.33
+        if name == "factory":
+            # The sheet's bright greys are its bare metal: they mirror the lights instead of looking like plastic.
+            tone = nodes.new("ShaderNodeSeparateColor")
+            tone.mode = "HSV"
+            links.new(texture.outputs["Color"], tone.inputs[0])
+            metal = nodes.new("ShaderNodeMath")
+            metal.operation = "MULTIPLY"
+            for index, (output, operation, threshold) in enumerate((("Green", "LESS_THAN", 0.2), ("Blue", "GREATER_THAN", 0.12))):
+                test = nodes.new("ShaderNodeMath")
+                test.operation = operation
+                test.inputs[1].default_value = threshold
+                links.new(tone.outputs[output], test.inputs[0])
+                links.new(test.outputs[0], metal.inputs[index])
+            finish = nodes.new("ShaderNodeMapRange")
+            links.new(metal.outputs[0], finish.inputs["Value"])
+            finish.inputs["To Min"].default_value, finish.inputs["To Max"].default_value = 0.2, 0.8
+            links.new(finish.outputs[0], shader.inputs["Metallic"])
         if name == "screen":
             shader.inputs["Specular IOR Level"].default_value = 0.20
         if name in {"signal", "screen"}:
@@ -121,16 +137,19 @@ def configure_material(value):
         shader.inputs["Roughness"].default_value=.7
 
 
-def add_area(name, location, energy, size, colour, target):
-    data = bpy.data.lights.new(name, "AREA")
-    data.energy = energy
-    data.shape = "DISK"
-    data.size = size
-    data.color = colour
-    light = bpy.data.objects.new(name, data)
+# Sun lights: energy, size in radians, colour, and where from (towards the camera, its left, up), matched by eye to the
+# light in the game's own icons.
+LIGHTS = ((14.0, 0.6, (0.93, 0.96, 1.0), (0.1, 1.0, 1.1)), (1.6, 0.8, (0.85, 0.9, 1.0), (0.6, -1.0, 0.6)),
+          (3.5, 0.5, (0.85, 0.92, 1.0), (-1.0, 0.3, 0.9)), (1.1, 1.0, (0.85, 0.88, 1.0), (1.0, 0.2, 0.35)))
+
+
+def add_sun(energy, angle, colour, origin):
+    data = bpy.data.lights.new("Sun", "SUN")
+    data.energy, data.angle, data.color = energy, angle, colour
+    light = bpy.data.objects.new("Sun", data)
     bpy.context.collection.objects.link(light)
-    light.location = location
-    look_at(light, target)
+    light.location = origin
+    look_at(light, (0, 0, 0))
 
 
 def bounds(objects):
@@ -140,49 +159,35 @@ def bounds(objects):
     return low, high
 
 
-LENS = 85.0
 SENSOR = 36.0
-# Stock build-menu captures sit a little inside the tile rather than touching it.
-FRAME_FILL = 0.88
+# The game's building icons, measured from its own meshes and icons: a corner 45 degrees round, 17 down, 22.3 degrees
+# wide, with the building filling the width and centred in its height.
+WIDTH = math.radians(22.3)
+LENS = SENSOR / 2 / math.tan(WIDTH / 2)
+DIRECTION = (math.cos(math.radians(45)), math.sin(math.radians(45)), math.tan(math.radians(17)))
 
 
-def camera_distance(target, direction, low, high, framed=None):
-    """Distance at which the mesh just fills the square frame.
+def frame(camera, objects):
+    """Slides the camera until the model's outline just fills the icon."""
+    turn = camera.matrix_world.to_quaternion()
+    back, half = turn.inverted(), math.tan(WIDTH / 2)
+    points = [back @ (obj.matrix_world @ vertex.co) for obj in objects for vertex in obj.data.vertices]
 
-    A width-only solve clips the corners once perspective projects the mesh's depth
-    outward, and a bounding-sphere solve wastes most of the frame, so project the
-    eight bounding-box corners and bisect.
-    """
-    half = math.atan(SENSOR / (2 * LENS))
-    if framed is not None:
-        return (framed / 2) / math.tan(half)
-    limit = math.tan(half) * FRAME_FILL
-    corners = [Vector((x, y, z))
-               for x in (low.x, high.x) for y in (low.y, high.y) for z in (low.z, high.z)]
-    forward = -direction
-    right = forward.cross(Vector((0, 0, 1))).normalized()
-    up_axis = right.cross(forward).normalized()
+    def span(axis):  # the middle and the distance at which both sides touch the frame
+        high = max(p[axis] + half * p.z for p in points)
+        low = max(-p[axis] + half * p.z for p in points)
+        return (high - low) / 2, (high + low) / (2 * half)
+    (x, wide), (y, tall) = span(0), span(1)
+    z = max(wide, tall)
 
-    def fits(distance):
-        eye = target + direction * distance
-        for corner in corners:
-            offset = corner - eye
-            depth = offset.dot(forward)
-            if depth <= 1e-6:
-                return False
-            if abs(offset.dot(right) / depth) > limit or abs(offset.dot(up_axis) / depth) > limit:
-                return False
-        return True
-
-    radius = (high - low).length / 2
-    near, far = radius * 0.2, radius / math.sin(half) + radius * 3
-    for _ in range(40):
-        middle = (near + far) / 2
-        if fits(middle):
-            far = middle
-        else:
-            near = middle
-    return far
+    def middle(axis):  # centred on the icon at that distance
+        low, high = min(p[axis] for p in points), max(p[axis] for p in points)
+        for _ in range(60):
+            at = (low + high) / 2
+            edges = [(p[axis] - at) / (z - p.z) for p in points]
+            low, high = (at, high) if max(edges) + min(edges) > 0 else (low, at)
+        return at
+    camera.location = turn @ Vector((middle(0), middle(1), z))
 
 
 def render(name):
@@ -210,30 +215,28 @@ def render(name):
     camera_data.type = "PERSP"
     camera_data.lens = LENS
     camera_data.sensor_width = SENSOR
-    target = centre + Vector((0, 0, extent.z * 0.015))
-    if name == "TravelHub":
-        target = Vector((-0.1, 0, 2.1))
-    framed = None
+    target, framed = centre, None
     if os.environ.get("HYPERSPAWNER_RENDER_TARGET"):
         # Metres in model space, for reviewing small mounted details at full resolution.
         target = Vector(tuple(float(v) for v in os.environ["HYPERSPAWNER_RENDER_TARGET"].split(",")))
         framed = float(os.environ.get("HYPERSPAWNER_RENDER_SCALE", "1.2"))
-    direction = Vector(tuple(float(value) for value in os.environ.get(
-        "HYPERSPAWNER_RENDER_DIRECTION", "1.30,1.50,1.01").split(","))).normalized()
-    camera.location = target + direction * camera_distance(target, direction, low, high, framed)
+    override = os.environ.get("HYPERSPAWNER_RENDER_DIRECTION")
+    direction = Vector(tuple(float(v) for v in override.split(",")) if override else DIRECTION).normalized()
+    camera.location = target + direction * (framed / 2 / math.tan(WIDTH / 2) if framed else span * 4)
     look_at(camera, target)
+    bpy.context.view_layer.update()
+    if not framed:
+        frame(camera, imported)
 
-    add_area("Key", centre + Vector((-span, -span * 1.2, span * 1.9)),
-             1450, span * 1.2, (0.86, 0.94, 1.0), centre)
-    add_area("Fill", centre + Vector((span * 1.4, span * 0.2, span)),
-             950, span, (1.0, 0.88, 0.73), centre)
-    add_area("Rim", centre + Vector((-span * 0.8, span * 1.3, span * 1.4)),
-             1250, span * 0.85, (0.78, 0.88, 1.0), centre)
+    front = Vector((direction.x, direction.y, 0)).normalized()
+    left = Vector((front.y, -front.x, 0))  # as the camera sees it
+    for energy, angle, colour, at in LIGHTS:
+        add_sun(energy, angle, colour, front * at[0] + left * at[1] + Vector((0, 0, at[2])))
 
     world = bpy.context.scene.world
     world.use_nodes = True
-    world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.025, 0.03, 0.035, 1)
-    world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.50
+    world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.10, 0.12, 0.19, 1)
+    world.node_tree.nodes["Background"].inputs["Strength"].default_value = 1.0
 
     scene = bpy.context.scene
     if os.environ.get("HYPERSPAWNER_ICON_CPU"):
@@ -259,7 +262,6 @@ def render(name):
     scene.render.filepath = str(destination / f"T_Hyperspawner{name}_512.png")
     scene.render.image_settings.color_mode = "RGBA"
     scene.view_settings.look = "AgX - Medium High Contrast"
-    scene.view_settings.exposure = -0.30
     bpy.ops.render.render(write_still=True)
     print(f"Rendered descriptor capture for TeleportLogistics{name}")
 
