@@ -614,8 +614,10 @@ UHyperspawnerConfig::UHyperspawnerConfig()
                                                                          SectionClass.Succeeded() ? SectionClass.Class.Get() : UConfigPropertySection::StaticClass(), true, false));
     if (auto *Layout = Cast<UCP_Section>(Section))
         Layout->WidgetType = ECP_SectionWidgetType::CPS_Vertical;
-    auto *Tab = Cast<UConfigPropertyBool>(CreateDefaultSubobject(TEXT("HyperTab"), UConfigPropertyBool::StaticClass(),
-                                                                  BoolClass.Succeeded() ? BoolClass.Class.Get() : UConfigPropertyBool::StaticClass(), true, false));
+    // Owned by the section, not by this: SML copies only what the section owns, and a setting finds its way to SML's save
+    // through its owners. As this config's own subobject it changed for the session but was never saved.
+    auto *Tab = NewObject<UConfigPropertyBool>(Section, BoolClass.Succeeded() ? BoolClass.Class.Get() : UConfigPropertyBool::StaticClass(),
+                                               TEXT("HyperTab"), Section->GetMaskedFlags(RF_PropagateToSubObjects));
     Tab->DisplayName = NSLOCTEXT("Hyperspawner", "HyperTabName", "Show in the Hyper build menu tab");
     Tab->Tooltip = NSLOCTEXT("Hyperspawner", "HyperTabTip",
                              "Off: the spawners and sinks sit in the Production tab, in their own Spawners row.\n\nOn: they move to their own "
