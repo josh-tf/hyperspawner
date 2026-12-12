@@ -109,7 +109,9 @@ for task in icon_tasks:
         raise RuntimeError("Icon import failed: " + task.filename)
     icon.set_editor_property("lod_group", unreal.TextureGroup.TEXTUREGROUP_UI)
     icon.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_EDITOR_ICON)
-    icon.set_editor_property("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS)
+    # Mips, as the game's own icons have: the build menu draws them at about 85 px, and without mips they look jagged.
+    icon.set_editor_property("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_SIMPLE_AVERAGE)
+    icon.set_editor_property("never_stream", True)
     unreal.EditorAssetLibrary.save_loaded_asset(icon)
 
 unreal.log_warning("Hyperspawner: imported " + ", ".join(models) + ", with icons")
