@@ -39,10 +39,14 @@ def render(name, height):
 
 def shadowed(base, im, xy):
     """Paste with a soft drop shadow, as the sister mods' renders sit on the grid."""
-    shadow = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    shadow.putalpha(im.getchannel("A").point(lambda a: a * 0.45))
-    shadow = shadow.filter(ImageFilter.GaussianBlur(14))
-    base.alpha_composite(shadow, (xy[0] + 10, xy[1] + 18))
+    pad = 48  # room for the blur, which a canvas the render's own size cuts off in a straight line
+    alpha = Image.new("L", (im.width + 2 * pad, im.height + 2 * pad), 0)
+    alpha.paste(im.getchannel("A").point(lambda a: a * 0.45), (pad, pad))
+    alpha = alpha.filter(ImageFilter.GaussianBlur(14))
+    x, y = xy[0] + 10 - pad, xy[1] + 18 - pad
+    shadow = Image.new("RGBA", alpha.size, (0, 0, 0, 0))
+    shadow.putalpha(alpha)
+    base.alpha_composite(shadow, (max(x, 0), max(y, 0)), (max(-x, 0), max(-y, 0)))
     base.alpha_composite(im, xy)
 
 
@@ -106,18 +110,18 @@ for text, y in (("HYPERSPAWNER", 50), ("UP TO 240k IPM!", 850)):
     w = d.textlength(text, font=font)
     d.text(((1024 - w) / 2 + 4, y + 6), text, font=font, fill=(10, 16, 22))
     d.text(((1024 - w) / 2, y), text, font=font, fill=WHITE)
-fluid, item = render("Fluid", 470), render("Item", 560)
-shadowed(logo, fluid, (560, 300))
-shadowed(logo, item, (70, 250))
+fluid, item = render("Fluid", 430), render("Item", 500)
+shadowed(logo, fluid, (1024 - 40 - fluid.width, 380))
+shadowed(logo, item, (40, 270))
 logo.convert("RGB").save(MEDIA / "logo.png", optimize=True)
 
 # Banner.
 banner = grid(3200, 800)
 d = ImageDraw.Draw(banner)
 spaced(d, (180, 228), "SCHEMATIC // TESTING", ImageFont.truetype(BOLD, 30), KICKER, 14)
-d.text((180, 290), "HYPERSPAWNER", font=ImageFont.truetype(BOLD, 170), fill=WHITE)
+d.text((180, 296), "HYPERSPAWNER", font=ImageFont.truetype(BOLD, 152), fill=WHITE)
 d.multiline_text((182, 500), "Spawners and sinks for items and fluids,\nup to 240,000 a minute.", font=ImageFont.truetype(REGULAR, 52), fill=SUB, spacing=14)
-shots = [render(name, 330) for name in NAMES]
+shots = [render(name, 320) for name in NAMES]
 x = 3200 - 140 - sum(im.width for im in shots) - 20 * (len(shots) - 1)  # right-aligned, the text's margin
 for im in shots:
     shadowed(banner, im, (x, 400 - im.height // 2))
