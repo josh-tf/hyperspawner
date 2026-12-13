@@ -38,6 +38,7 @@ Got an idea for a mod? Email me at `satisfactory (at) josh.tf` and I'll look int
 - **[Hyperpipes](https://ficsit.app/mod/Hyperpipes)**: six tiers of pipe plus the Flux, up to 60,000 m³ of fluid a minute.
 - **[Teleport Logistics](https://ficsit.app/mod/TeleportLogistics)**: send items and fluids between distant factories, and travel between your outposts.
 - **[Hypertweaks](https://ficsit.app/mod/Hypertweaks)**: 27 quality of life settings, all off until you change one.
+- **[Hyperdepot](https://ficsit.app/mod/Hyperdepot)**: put items from the Dimensional Depot onto belts, and upload or restock with a key.
 
 ## Credits
 
