@@ -2,7 +2,7 @@
 
 **Test fast belts and pipes without building a factory to feed them.**
 
-Spawners put any item on a belt, or any fluid in a pipe, at a rate you type in: up to 240,000 items a minute, or as fast as the belt or pipe takes them. Sinks take everything they're given, or up to a limit, and show the rate they measure. A testing mod, made for checking logistics such as [Hyperbelt](https://ficsit.app/mod/Hyperbelt) and [Teleport Logistics](https://ficsit.app/mod/TeleportLogistics) at full speed.
+Spawners put any item on a belt, or any fluid in a pipe, at a rate you type in: up to 240,000 items a minute, or as fast as the belt or pipe takes them. Sinks take everything they're given, or up to a limit, and show the rate they measure. A testing mod, made for checking logistics such as [Hyperbelt](https://ficsit.app/mod/Hyperbelt), [Hyperpipes](https://ficsit.app/mod/Hyperpipes) and [Teleport Logistics](https://ficsit.app/mod/TeleportLogistics) at full speed.
 
 ## What you get
 
@@ -12,7 +12,9 @@ Spawners put any item on a belt, or any fluid in a pipe, at a rate you type in: 
 - **Hyper Fluid Spawner:** any liquid or gas into a pipe, in m³ a minute, or as fast as the pipe takes it.
 - **Hyper Item Sink** and **Hyper Fluid Sink:** take everything, or up to a limit you type in, and show the rate they're taking and the total since they were built.
 
-All four are free and unlocked from the start, in the build menu under **Production > Spawners**. Prefer them in one place? Pause menu > **Mods** > **Hyperspawner** > **Show in the Hyper build menu tab** moves them to their own **Hyper** tab, shared with Hyperbelt and Hyperpipes when installed.
+All four are free and unlocked from the start, in the build menu under **Production > Spawners**.
+
+Prefer one place for them all? Turn on **Show in the Hyper build menu tab** in pause menu > **Mods** > **Hyperspawner**. It's shared with Hyperbelt and Hyperpipes.
 
 ## Quick start
 
@@ -22,7 +24,7 @@ All four are free and unlocked from the start, in the build menu under **Product
 
 ## Compatibility
 
-Built for Satisfactory 1.2.6 (CL520140) with SML 3.12.1. Windows client, plus Windows and Linux dedicated servers; use the same mod version on host and clients. Works alongside [Hyperbelt](https://ficsit.app/mod/Hyperbelt) and [Teleport Logistics](https://ficsit.app/mod/TeleportLogistics). Beta: keep a backup of saves you test with.
+Built for Satisfactory 1.2.6 (CL520140) with SML 3.12.1. Windows client, plus Windows and Linux dedicated servers; use the same mod version on host and clients. Works alongside [Hyperbelt](https://ficsit.app/mod/Hyperbelt), [Hyperpipes](https://ficsit.app/mod/Hyperpipes) and [Teleport Logistics](https://ficsit.app/mod/TeleportLogistics). Beta: keep a backup of saves you test with.
 
 ## Learn more
 
@@ -32,9 +34,10 @@ Got an idea for a mod? Email me at `satisfactory (at) josh.tf` and I'll look int
 
 ## See also
 
-**[Hyperbelt](https://ficsit.app/mod/Hyperbelt)** ([GitHub](https://github.com/josh-tf/hyperbelt)): six tiers of belt and lift plus the Flux, up to 240,000 items a minute without losing items.
-
-**[Teleport Logistics](https://ficsit.app/mod/TeleportLogistics)** ([GitHub](https://github.com/josh-tf/teleport-logistics)): send items and fluids between distant factories over named routes, and travel between your outposts.
+- **[Hyperbelt](https://ficsit.app/mod/Hyperbelt)**: six tiers of belt and lift plus the Flux, up to 240,000 items a minute.
+- **[Hyperpipes](https://ficsit.app/mod/Hyperpipes)**: six tiers of pipe plus the Flux, up to 60,000 m³ of fluid a minute.
+- **[Teleport Logistics](https://ficsit.app/mod/TeleportLogistics)**: send items and fluids between distant factories, and travel between your outposts.
+- **[Hypertweaks](https://ficsit.app/mod/Hypertweaks)**: 27 quality of life settings, all off until you change one.
 
 ## Credits
 
