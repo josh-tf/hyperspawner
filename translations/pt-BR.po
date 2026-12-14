@@ -1,0 +1,242 @@
+# Hyperspawner Portuguese (Brazil) translation.
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: Hyperspawner\n"
+"Language-Team: \n"
+"Language: pt-BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,RateMax"
+msgid "as fast as the belt takes"
+msgstr "o máximo que a esteira aguentar"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,RateMaxFluid"
+msgid "as fast as the pipe takes"
+msgstr "o máximo que a tubulação aguentar"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Rate"
+msgid "{0} / min"
+msgstr "{0} / min"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,RateFluid"
+msgid "{0} m³/min"
+msgstr "{0} m³/min"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Measured"
+msgid "{0} / min"
+msgstr "{0} / min"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,MeasuredFluid"
+msgid "{0} m³/min"
+msgstr "{0} m³/min"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,NoLimit"
+msgid "none (all the belt brings)"
+msgstr "nenhum (tudo o que a esteira trouxer)"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,NoLimitFluid"
+msgid "none (all the pipe brings)"
+msgstr "nenhum (tudo o que a tubulação trouxer)"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Name"
+msgid "Hyper Item Spawner"
+msgstr "Gerador de itens Hyper"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Description"
+msgid "Puts the item you choose on its belt at the rate you type in, up to 240,000 a minute. For testing."
+msgstr "Coloca na esteira o item que você escolher, no ritmo que você digitar, até 240.000 por minuto. Para testes."
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,LookAtSink"
+msgid "Taking {0}, limit {1}"
+msgstr "Absorvendo {0}, limite: {1}"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,LookAt"
+msgid "{0}, {1}"
+msgstr "{0}, {1}"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,LookAtNone"
+msgid "Nothing chosen"
+msgstr "Nada escolhido"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,FluidName"
+msgid "Hyper Fluid Spawner"
+msgstr "Gerador de fluidos Hyper"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,FluidDescription"
+msgid "Fills its pipe with the fluid you choose at the rate you type in. For testing."
+msgstr "Enche a tubulação com o fluido que você escolher, no ritmo que você digitar. Para testes."
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,ItemSinkName"
+msgid "Hyper Item Sink"
+msgstr "Sumidouro de itens Hyper"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,ItemSinkDescription"
+msgid "Takes everything its belt brings, up to 240,000 a minute or a limit you type in, and shows the rate. For testing."
+msgstr "Absorve tudo o que a esteira traz, até 240.000 por minuto ou o limite que você digitar, e mostra o ritmo. Para testes."
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,FluidSinkName"
+msgid "Hyper Fluid Sink"
+msgstr "Sumidouro de fluidos Hyper"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,FluidSinkDescription"
+msgid "Drains its pipe, as fast as it flows or up to a limit you type in, and shows the rate. For testing."
+msgstr "Drena a tubulação, tão rápido quanto ela flui ou até o limite que você digitar, e mostra o ritmo. Para testes."
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,SubCategory"
+msgid "Spawners"
+msgstr "Geradores"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Schematic"
+msgid "Hyperspawner"
+msgstr "Hyperspawner"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,HyperTab"
+msgid "Hyper"
+msgstr "Hyper"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,ConfigName"
+msgid "Hyperspawner"
+msgstr "Hyperspawner"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,ConfigDescription"
+msgid "Your own game's preferences; they change nothing for other players."
+msgstr "Preferências só suas: não mudam nada para os outros jogadores."
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,HyperTabName"
+msgid "Show in the Hyper build menu tab"
+msgstr "Mostrar na aba Hyper do menu de construção"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,HyperTabTip"
+msgid "Off: the spawners and sinks sit in the Production tab, in their own Spawners row.\n\nOn: they move to their own Hyper tab, which Hyperbelt and Hyperpipes share when installed."
+msgstr "Desativado: os geradores e sumidouros ficam na aba Produção, em uma linha própria, Geradores.\n\nAtivado: eles vão para uma aba própria, Hyper, compartilhada com Hyperbelt e Hyperpipes quando instalados."
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,NowSink"
+msgid "TAKING: {0} · LIMIT: {1}"
+msgstr "ABSORVENDO: {0} · LIMITE: {1}"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Idle"
+msgid "NOW: NOTHING"
+msgstr "AGORA: NADA"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Now"
+msgid "NOW: {0}, {1}"
+msgstr "AGORA: {0}, {1}"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,SinkTotalFluid"
+msgid "Taken since built: {0} m³"
+msgstr "Absorvido desde a construção: {0} m³"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,SinkTotal"
+msgid "Taken since built: {0}"
+msgstr "Absorvido desde a construção: {0}"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Picked"
+msgid "Picked: {0}"
+msgstr "Escolhido: {0}"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,PickedNone"
+msgid "Picked: nothing (the spawner stops)"
+msgstr "Escolhido: nada (o gerador para)"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Max"
+msgid "Max"
+msgstr "Máx."
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,NoLimitShort"
+msgid "No limit"
+msgstr "Sem limite"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,FluidLabel"
+msgid "FLUID"
+msgstr "FLUIDO"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,ItemLabel"
+msgid "ITEM"
+msgstr "ITEM"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,SearchHint"
+msgid "Search items"
+msgstr "Buscar itens"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,SearchHintFluid"
+msgid "Search fluids"
+msgstr "Buscar fluidos"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,LimitLabelFluid"
+msgid "LIMIT (M³ PER MINUTE, 0 = NO LIMIT)"
+msgstr "LIMITE (M³ POR MINUTO, 0 = SEM LIMITE)"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,LimitLabel"
+msgid "LIMIT (ITEMS PER MINUTE, 0 = NO LIMIT)"
+msgstr "LIMITE (ITENS POR MINUTO, 0 = SEM LIMITE)"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,RateLabelFluid"
+msgid "RATE (M³ PER MINUTE, 0 = AS FAST AS THE PIPE TAKES)"
+msgstr "RITMO (M³ POR MINUTO, 0 = O MÁXIMO DA TUBULAÇÃO)"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,RateLabel"
+msgid "RATE (ITEMS PER MINUTE, 0 = AS FAST AS THE BELT TAKES)"
+msgstr "RITMO (ITENS POR MINUTO, 0 = O MÁXIMO DA ESTEIRA)"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Set"
+msgid "Set"
+msgstr "Definir"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Keys"
+msgid "Enter in the rate box to set · {0} or Esc to close"
+msgstr "Enter na caixa do ritmo para definir · {0} ou Esc para fechar"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Cancel"
+msgid "Cancel"
+msgstr "Cancelar"
+

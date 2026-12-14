@@ -48,6 +48,8 @@ bash scripts/build.sh
 
 The models come from `scripts/generate-models-blender.py` and the build-menu icons from `scripts/render-icons-blender.py` (Blender 4.3, headless). The banner, logo, lineup and mod icon come from `scripts/make-art.py`.
 
+`translations/` holds the text of the mod, one `.po` file per language. English comes from the source, so change it there and run `python3 scripts/localize.py`. To add a language, copy `en.po` to its code (`de.po`, `pt-BR.po`) and translate each `msgstr`. The build compiles them into the mod.
+
 ## Credits
 
 The stock belt and pipe connectors on the models come from the [Satisfactory Modeling Tools](assets/vendor/Satisfactory_ModelingTools/ATTRIBUTION.md), and the model and icon scripts started from [Teleport Logistics](https://github.com/josh-tf/teleport-logistics)' own ([provenance](assets/PROVENANCE.md)). Art is set in Open Sans ([licence](assets/vendor/OpenSans/LICENSE.txt)). Satisfactory and FICSIT belong to Coffee Stain.

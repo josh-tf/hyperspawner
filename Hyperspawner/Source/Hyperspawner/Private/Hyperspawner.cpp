@@ -796,8 +796,9 @@ TSharedRef<SWidget> UHyperspawnerWidget::RebuildWidget()
                 {
                     // Total in whole items, or m³ for fluids (it counts litres).
                     const int64 Total = Spawner.IsValid() ? Spawner->Total : 0;
-                    return FText::Format(NSLOCTEXT("Hyperspawner", "SinkTotal", "Taken since built: {0}{1}"), FText::AsNumber(bFluid ? Total / 1000 : Total),
-                                         bFluid ? FText::FromString(TEXT(" m³")) : FText::GetEmpty());
+                    return FText::Format(bFluid ? NSLOCTEXT("Hyperspawner", "SinkTotalFluid", "Taken since built: {0} m³")
+                                                : NSLOCTEXT("Hyperspawner", "SinkTotal", "Taken since built: {0}"),
+                                         FText::AsNumber(bFluid ? Total / 1000 : Total));
                 }
                 return Chosen ? FText::Format(NSLOCTEXT("Hyperspawner", "Picked", "Picked: {0}"), UFGItemDescriptor::GetItemName(Chosen))
                               : NSLOCTEXT("Hyperspawner", "PickedNone", "Picked: nothing (the spawner stops)");

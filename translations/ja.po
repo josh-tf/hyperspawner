@@ -1,0 +1,242 @@
+# Hyperspawner Japanese translation.
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: Hyperspawner\n"
+"Language-Team: \n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,RateMax"
+msgid "as fast as the belt takes"
+msgstr "ベルトの最大速度"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,RateMaxFluid"
+msgid "as fast as the pipe takes"
+msgstr "パイプの最大流量"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Rate"
+msgid "{0} / min"
+msgstr "{0} / 分"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,RateFluid"
+msgid "{0} m³/min"
+msgstr "{0} m³/分"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Measured"
+msgid "{0} / min"
+msgstr "{0} / 分"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,MeasuredFluid"
+msgid "{0} m³/min"
+msgstr "{0} m³/分"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,NoLimit"
+msgid "none (all the belt brings)"
+msgstr "なし（ベルトから届く分すべて）"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,NoLimitFluid"
+msgid "none (all the pipe brings)"
+msgstr "なし（パイプから届く分すべて）"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Name"
+msgid "Hyper Item Spawner"
+msgstr "Hyperアイテムスポナー"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Description"
+msgid "Puts the item you choose on its belt at the rate you type in, up to 240,000 a minute. For testing."
+msgstr "選択したアイテムを、入力したレート（毎分最大240,000）でベルトに流す。テスト用。"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,LookAtSink"
+msgid "Taking {0}, limit {1}"
+msgstr "受け入れ {0}、上限 {1}"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,LookAt"
+msgid "{0}, {1}"
+msgstr "{0}、{1}"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,LookAtNone"
+msgid "Nothing chosen"
+msgstr "未選択"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,FluidName"
+msgid "Hyper Fluid Spawner"
+msgstr "Hyper液体スポナー"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,FluidDescription"
+msgid "Fills its pipe with the fluid you choose at the rate you type in. For testing."
+msgstr "選択した液体を、入力したレートでパイプに流す。テスト用。"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,ItemSinkName"
+msgid "Hyper Item Sink"
+msgstr "Hyperアイテムシンク"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,ItemSinkDescription"
+msgid "Takes everything its belt brings, up to 240,000 a minute or a limit you type in, and shows the rate. For testing."
+msgstr "ベルトから届くものをすべて、毎分最大240,000または入力した上限まで受け入れ、そのレートを表示する。テスト用。"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,FluidSinkName"
+msgid "Hyper Fluid Sink"
+msgstr "Hyper液体シンク"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,FluidSinkDescription"
+msgid "Drains its pipe, as fast as it flows or up to a limit you type in, and shows the rate. For testing."
+msgstr "パイプの液体を、流れてくる速さのまま、または入力した上限まで排出し、そのレートを表示する。テスト用。"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,SubCategory"
+msgid "Spawners"
+msgstr "スポナー"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Schematic"
+msgid "Hyperspawner"
+msgstr "Hyperspawner"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,HyperTab"
+msgid "Hyper"
+msgstr "Hyper"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,ConfigName"
+msgid "Hyperspawner"
+msgstr "Hyperspawner"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,ConfigDescription"
+msgid "Your own game's preferences; they change nothing for other players."
+msgstr "自分のゲームだけの設定。他のプレイヤーには影響しない。"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,HyperTabName"
+msgid "Show in the Hyper build menu tab"
+msgstr "建設メニューのHyperタブに表示"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,HyperTabTip"
+msgid "Off: the spawners and sinks sit in the Production tab, in their own Spawners row.\n\nOn: they move to their own Hyper tab, which Hyperbelt and Hyperpipes share when installed."
+msgstr "オフ: スポナーとシンクは生産タブの専用の「スポナー」欄に並ぶ。\n\nオン: 専用のHyperタブに移動する。HyperbeltとHyperpipesを導入している場合は、同じタブを共有する。"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,NowSink"
+msgid "TAKING: {0} · LIMIT: {1}"
+msgstr "受け入れ中: {0} · 上限: {1}"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Idle"
+msgid "NOW: NOTHING"
+msgstr "現在: なし"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Now"
+msgid "NOW: {0}, {1}"
+msgstr "現在: {0}、{1}"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,SinkTotalFluid"
+msgid "Taken since built: {0} m³"
+msgstr "建設後の累計: {0} m³"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,SinkTotal"
+msgid "Taken since built: {0}"
+msgstr "建設後の累計: {0}"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Picked"
+msgid "Picked: {0}"
+msgstr "選択中: {0}"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,PickedNone"
+msgid "Picked: nothing (the spawner stops)"
+msgstr "選択中: なし（スポナーは停止）"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Max"
+msgid "Max"
+msgstr "最大"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,NoLimitShort"
+msgid "No limit"
+msgstr "無制限"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,FluidLabel"
+msgid "FLUID"
+msgstr "液体"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,ItemLabel"
+msgid "ITEM"
+msgstr "アイテム"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,SearchHint"
+msgid "Search items"
+msgstr "アイテムを検索"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,SearchHintFluid"
+msgid "Search fluids"
+msgstr "液体を検索"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,LimitLabelFluid"
+msgid "LIMIT (M³ PER MINUTE, 0 = NO LIMIT)"
+msgstr "上限（M³/分、0 = 無制限）"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,LimitLabel"
+msgid "LIMIT (ITEMS PER MINUTE, 0 = NO LIMIT)"
+msgstr "上限（アイテム/分、0 = 無制限）"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,RateLabelFluid"
+msgid "RATE (M³ PER MINUTE, 0 = AS FAST AS THE PIPE TAKES)"
+msgstr "レート（M³/分、0 = パイプの最大流量）"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,RateLabel"
+msgid "RATE (ITEMS PER MINUTE, 0 = AS FAST AS THE BELT TAKES)"
+msgstr "レート（アイテム/分、0 = ベルトの最大速度）"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Set"
+msgid "Set"
+msgstr "設定"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Keys"
+msgid "Enter in the rate box to set · {0} or Esc to close"
+msgstr "レート欄でEnterを押すと設定 · {0}またはEscで閉じる"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Cancel"
+msgid "Cancel"
+msgstr "キャンセル"
+

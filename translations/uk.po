@@ -1,0 +1,242 @@
+# Hyperspawner Ukrainian translation.
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: Hyperspawner\n"
+"Language-Team: \n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,RateMax"
+msgid "as fast as the belt takes"
+msgstr "з максимальною швидкістю стрічки"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,RateMaxFluid"
+msgid "as fast as the pipe takes"
+msgstr "з максимальною швидкістю труби"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Rate"
+msgid "{0} / min"
+msgstr "{0}/хв"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,RateFluid"
+msgid "{0} m³/min"
+msgstr "{0} м³/хв"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Measured"
+msgid "{0} / min"
+msgstr "{0}/хв"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,MeasuredFluid"
+msgid "{0} m³/min"
+msgstr "{0} м³/хв"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,NoLimit"
+msgid "none (all the belt brings)"
+msgstr "немає (усе, що подає стрічка)"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,NoLimitFluid"
+msgid "none (all the pipe brings)"
+msgstr "немає (усе, що подає труба)"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Name"
+msgid "Hyper Item Spawner"
+msgstr "Джерело предметів Hyper"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Description"
+msgid "Puts the item you choose on its belt at the rate you type in, up to 240,000 a minute. For testing."
+msgstr "Подає на стрічку вибраний предмет із заданою швидкістю, до 240 000 за хвилину. Для тестування."
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,LookAtSink"
+msgid "Taking {0}, limit {1}"
+msgstr "Поглинає: {0}, межа: {1}"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,LookAt"
+msgid "{0}, {1}"
+msgstr "{0}, {1}"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,LookAtNone"
+msgid "Nothing chosen"
+msgstr "Нічого не вибрано"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,FluidName"
+msgid "Hyper Fluid Spawner"
+msgstr "Джерело рідини Hyper"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,FluidDescription"
+msgid "Fills its pipe with the fluid you choose at the rate you type in. For testing."
+msgstr "Наповнює трубу вибраною рідиною із заданою швидкістю. Для тестування."
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,ItemSinkName"
+msgid "Hyper Item Sink"
+msgstr "Поглинач предметів Hyper"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,ItemSinkDescription"
+msgid "Takes everything its belt brings, up to 240,000 a minute or a limit you type in, and shows the rate. For testing."
+msgstr "Забирає все, що подає стрічка, до 240 000 за хвилину або до заданої межі, і показує швидкість. Для тестування."
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,FluidSinkName"
+msgid "Hyper Fluid Sink"
+msgstr "Поглинач рідини Hyper"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,FluidSinkDescription"
+msgid "Drains its pipe, as fast as it flows or up to a limit you type in, and shows the rate. For testing."
+msgstr "Осушує трубу з максимальною швидкістю потоку або до заданої межі й показує швидкість. Для тестування."
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,SubCategory"
+msgid "Spawners"
+msgstr "Джерела"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Schematic"
+msgid "Hyperspawner"
+msgstr "Hyperspawner"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,HyperTab"
+msgid "Hyper"
+msgstr "Hyper"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,ConfigName"
+msgid "Hyperspawner"
+msgstr "Hyperspawner"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,ConfigDescription"
+msgid "Your own game's preferences; they change nothing for other players."
+msgstr "Налаштування лише для вашої гри; на інших гравців вони не впливають."
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,HyperTabName"
+msgid "Show in the Hyper build menu tab"
+msgstr "Показувати на вкладці Hyper у меню будівництва"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,HyperTabTip"
+msgid "Off: the spawners and sinks sit in the Production tab, in their own Spawners row.\n\nOn: they move to their own Hyper tab, which Hyperbelt and Hyperpipes share when installed."
+msgstr "Вимк.: джерела й поглиначі розташовані на вкладці «Виробництво», в окремому ряду «Джерела».\n\nУвімк.: вони переходять на окрему вкладку Hyper, спільну з Hyperbelt і Hyperpipes, якщо їх установлено."
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,NowSink"
+msgid "TAKING: {0} · LIMIT: {1}"
+msgstr "ПОГЛИНАЄ: {0} · МЕЖА: {1}"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Idle"
+msgid "NOW: NOTHING"
+msgstr "ЗАРАЗ: НІЧОГО"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Now"
+msgid "NOW: {0}, {1}"
+msgstr "ЗАРАЗ: {0}, {1}"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,SinkTotalFluid"
+msgid "Taken since built: {0} m³"
+msgstr "Поглинуто з моменту будівництва: {0} м³"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,SinkTotal"
+msgid "Taken since built: {0}"
+msgstr "Поглинуто з моменту будівництва: {0}"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Picked"
+msgid "Picked: {0}"
+msgstr "Вибрано: {0}"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,PickedNone"
+msgid "Picked: nothing (the spawner stops)"
+msgstr "Вибрано: нічого (джерело зупиниться)"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Max"
+msgid "Max"
+msgstr "Макс."
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,NoLimitShort"
+msgid "No limit"
+msgstr "Без ліміту"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,FluidLabel"
+msgid "FLUID"
+msgstr "РІДИНА"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,ItemLabel"
+msgid "ITEM"
+msgstr "ПРЕДМЕТ"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,SearchHint"
+msgid "Search items"
+msgstr "Пошук предметів"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,SearchHintFluid"
+msgid "Search fluids"
+msgstr "Пошук рідин"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,LimitLabelFluid"
+msgid "LIMIT (M³ PER MINUTE, 0 = NO LIMIT)"
+msgstr "МЕЖА (М³ ЗА ХВИЛИНУ, 0 = БЕЗ ОБМЕЖЕНЬ)"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,LimitLabel"
+msgid "LIMIT (ITEMS PER MINUTE, 0 = NO LIMIT)"
+msgstr "МЕЖА (ПРЕДМЕТІВ ЗА ХВИЛИНУ, 0 = БЕЗ ОБМЕЖЕНЬ)"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,RateLabelFluid"
+msgid "RATE (M³ PER MINUTE, 0 = AS FAST AS THE PIPE TAKES)"
+msgstr "ШВИДКІСТЬ (М³ ЗА ХВИЛИНУ, 0 = МАКСИМУМ ТРУБИ)"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,RateLabel"
+msgid "RATE (ITEMS PER MINUTE, 0 = AS FAST AS THE BELT TAKES)"
+msgstr "ШВИДКІСТЬ (ПРЕДМЕТІВ ЗА ХВИЛИНУ, 0 = МАКСИМУМ СТРІЧКИ)"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Set"
+msgid "Set"
+msgstr "Задати"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Keys"
+msgid "Enter in the rate box to set · {0} or Esc to close"
+msgstr "Enter у полі швидкості — задати · {0} або Esc — закрити"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Cancel"
+msgid "Cancel"
+msgstr "Скасувати"
+

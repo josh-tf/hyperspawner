@@ -18,6 +18,9 @@
   "Modules": [
     { "Name": "Hyperspawner", "Type": "Runtime", "LoadingPhase": "PostDefault" }
   ],
+  "LocalizationTargets": [
+    { "Name": "Hyperspawner", "LoadingPolicy": "Always", "ConfigGenerationPolicy": "Never" }
+  ],
   "Plugins": [
     { "Name": "SML", "Enabled": true, "SemVersion": "^3.12.1" }
   ]
