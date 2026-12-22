@@ -2,6 +2,8 @@
 
 ![Hyperspawner](docs/media/banner.png)
 
+[![Get it on ficsit.app](https://img.shields.io/badge/Get%20it%20on-ficsit.app-f28a1e?style=for-the-badge)](https://ficsit.app/mod/Hyperspawner)
+
 An unofficial [Satisfactory](https://www.satisfactorygame.com/) testing mod. Spawners put any item on a belt, or any fluid in a pipe, at a rate you type in: up to 240,000 items a minute, or as fast as the belt or pipe takes them. Sinks take everything they're given, or up to a limit, and show the rate they measure. Made for testing fast logistics such as [Hyperbelt](https://github.com/josh-tf/hyperbelt) and [Teleport Logistics](https://github.com/josh-tf/teleport-logistics). Get it from [GitHub releases](https://github.com/josh-tf/hyperspawner/releases/latest).
 
 Built for Satisfactory 1.2.6 (CL520140) with SML 3.12.1. Windows client, plus Windows and Linux dedicated servers.
