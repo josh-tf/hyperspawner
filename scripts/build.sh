@@ -30,9 +30,14 @@ bash "$engine/Engine/Build/BatchFiles/RunUAT.sh" "-ScriptsForProject=$project" P
     -ubtargs=-MaxParallelActions=8 -platform=Win64 -server -serverplatform=Win64+Linux -merge
 version=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["SemVersion"])' "$root/$plugin/$plugin.uplugin")
 archived="$T/sml-project/Saved/ArchivedPlugins/$plugin"
+# Release set, as Teleport Logistics ships it: combined zip (SMM and ficsit), one per platform, source, checksums.
 mkdir -p "$root/dist"
-cp "$archived/$plugin.zip" "$root/dist/$plugin-$version.zip"
+cd "$root/dist"
+cp "$archived/$plugin.zip" "$plugin-$version.zip"
 for platform in Windows WindowsServer LinuxServer; do
-    cp "$archived/$plugin-$platform.zip" "$root/dist/$plugin-$version-$platform.zip"
+    cp "$archived/$plugin-$platform.zip" "$plugin-$version-$platform.zip"
 done
-ls -l "$root/dist"
+git -C "$root" archive --format=zip --prefix="${plugin,,}-$version/" -o "$root/dist/$plugin-$version-source.zip" HEAD
+sha256sum "$plugin-$version"{,-Windows,-WindowsServer,-LinuxServer,-source}.zip > SHA256SUMS
+echo "Release set in $root/dist (source zip is from HEAD; tag it before releasing):"
+cat SHA256SUMS
