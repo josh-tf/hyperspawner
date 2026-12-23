@@ -16,9 +16,11 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/Texture2D.h"
 #include "FGCharacterPlayer.h"
+#include "FGFactoryColoringTypes.h"
 #include "FGFactoryConnectionComponent.h"
 #include "FGInputLibrary.h"
 #include "FGPipeConnectionFactory.h"
+#include "FGPlayerCustomizationDesc.h"
 #include "FGHUD.h"
 #include "FGPlayerController.h"
 #include "FGSchematicManager.h"
@@ -107,10 +109,11 @@ UConfigPropertyBool *HyperTabSetting(const UGameInstance *Instance)
 }
 
 // Items a spawner may make: solids for a belt, or liquids and gases for a pipe, with a name and an icon (which leaves
-// out internal classes).
+// out internal classes). Build gun and player customizations have both, so they're left out by class.
 bool Spawnable(const UClass *Class, bool bFluid)
 {
     if (!Class || !Class->IsChildOf(UFGItemDescriptor::StaticClass()) || Class->IsChildOf(UFGBuildDescriptor::StaticClass()) ||
+        Class->IsChildOf(UFGFactoryCustomizationDescriptor::StaticClass()) || Class->IsChildOf(UFGPlayerCustomizationDesc::StaticClass()) ||
         Class->HasAnyClassFlags(CLASS_Abstract | CLASS_Deprecated | CLASS_NewerVersionExists))
         return false;
     const FString Name = Class->GetName();
@@ -158,6 +161,43 @@ FText LimitText(float PerMinute, bool bFluid)
     if (PerMinute > 0)
         return RateText(PerMinute, bFluid);
     return bFluid ? NSLOCTEXT("Hyperspawner", "NoLimitFluid", "none (all the pipe brings)") : NSLOCTEXT("Hyperspawner", "NoLimit", "none (all the belt brings)");
+}
+
+// The typed rate as a whole number; empty is 0 (no limit), false if it isn't a number. Thousands separators differ by
+// language, so '.' or ',' before exactly three digits is one, and any other is the decimal point.
+bool ParseRate(const FString &Text, float &Out)
+{
+    FString Kept;
+    for (const TCHAR Char : Text)
+        if (!FChar::IsWhitespace(Char) && Char != 0x00A0 && Char != 0x2007 && Char != 0x202F && Char != '\'' && Char != 0x2019)
+            Kept.AppendChar(Char);
+    const auto Digit = [&Kept](int32 At) { return At < Kept.Len() && Kept[At] >= '0' && Kept[At] <= '9'; };
+    FString Number;
+    bool bPoint = false, bDigit = false;
+    for (int32 At = 0; At < Kept.Len(); ++At)
+    {
+        if (Digit(At))
+        {
+            Number.AppendChar(Kept[At]);
+            bDigit = true;
+        }
+        else if (Kept[At] != '.' && Kept[At] != ',')
+            return false;
+        else if (!(Digit(At + 1) && Digit(At + 2) && Digit(At + 3) &&
+                   (At + 4 == Kept.Len() || Kept[At + 4] == '.' || Kept[At + 4] == ',')))
+        {
+            if (bPoint)
+                return false;
+            bPoint = true;
+            Number.AppendChar('.');
+        }
+    }
+    if (!bDigit && !Kept.IsEmpty())
+        return false;
+    const double Value = FCString::Atod(*Number);
+    // Never round a small rate down to 0, which means no limit.
+    Out = Value > 0 ? float(FMath::Max(1.0, FMath::RoundToDouble(Value))) : 0.f;
+    return true;
 }
 
 // The player's Use key as the game's own prompts name it ("E" unless rebound).
@@ -230,7 +270,7 @@ void AHyperspawnerBuilding::Configure(TSubclassOf<UFGItemDescriptor> NewItem, fl
 {
     if (IsSink())
         NewItem = nullptr; // a sink takes whatever comes
-    if (!HasAuthority() || (NewItem && !CanSpawn(NewItem)) || !FMath::IsFinite(NewPerMinute))
+    if (!HasAuthority() || (NewItem && !CanSpawn(NewItem)) || !FMath::IsFinite(NewPerMinute) || NewPerMinute < 0)
         return;
     FScopeLock Guard(&Lock);
     Item = NewItem;
@@ -888,15 +928,14 @@ void UHyperspawnerWidget::NativeConstruct()
 
 FReply UHyperspawnerWidget::Apply()
 {
-    // Digits only: thousands separators differ by language.
-    FString Digits;
-    for (const TCHAR Char : Rate ? Rate->GetText().ToString() : FString())
-        if (FChar::IsDigit(Char))
-            Digits.AppendChar(Char);
+    // Not a number: leave the window open and the building as it is, so the text can be fixed.
+    float PerMinute = 0.f;
+    if (!ParseRate(Rate ? Rate->GetText().ToString() : FString(), PerMinute))
+        return FReply::Handled();
     auto *Player = Cast<AFGPlayerController>(GetOwningPlayer());
     auto *Spawner = Cast<AHyperspawnerBuilding>(mInteractObject);
     if (auto *Remote = Player && Spawner ? Player->GetRemoteCallObjectOfClass<UHyperspawnerRemoteCallObject>() : nullptr)
-        Remote->Server_Configure(Spawner, Chosen, Digits.IsEmpty() ? 0.f : FCString::Atof(*Digits));
+        Remote->Server_Configure(Spawner, Chosen, PerMinute);
     return Close();
 }
 
