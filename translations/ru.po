@@ -11,114 +11,14 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: Hyperspawner.cpp
-msgctxt "Hyperspawner,RateMax"
-msgid "as fast as the belt takes"
-msgstr "с максимальной скоростью ленты"
+msgctxt "Hyperspawner,Cancel"
+msgid "Cancel"
+msgstr "Отмена"
 
 #: Hyperspawner.cpp
-msgctxt "Hyperspawner,RateMaxFluid"
-msgid "as fast as the pipe takes"
-msgstr "с максимальной скоростью трубы"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,Rate"
-msgid "{0} / min"
-msgstr "{0}/мин"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,RateFluid"
-msgid "{0} m³/min"
-msgstr "{0} м³/мин"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,Measured"
-msgid "{0} / min"
-msgstr "{0}/мин"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,MeasuredFluid"
-msgid "{0} m³/min"
-msgstr "{0} м³/мин"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,NoLimit"
-msgid "none (all the belt brings)"
-msgstr "нет (всё, что подаёт лента)"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,NoLimitFluid"
-msgid "none (all the pipe brings)"
-msgstr "нет (всё, что подаёт труба)"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,Name"
-msgid "Hyper Item Spawner"
-msgstr "Источник предметов Hyper"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,Description"
-msgid "Puts the item you choose on its belt at the rate you type in, up to 240,000 a minute. For testing."
-msgstr "Подаёт на ленту выбранный предмет с заданной скоростью, до 240 000 в минуту. Для тестирования."
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,LookAtSink"
-msgid "Taking {0}, limit {1}"
-msgstr "Поглощает: {0}, предел: {1}"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,LookAt"
-msgid "{0}, {1}"
-msgstr "{0}, {1}"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,LookAtNone"
-msgid "Nothing chosen"
-msgstr "Ничего не выбрано"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,FluidName"
-msgid "Hyper Fluid Spawner"
-msgstr "Источник жидкости Hyper"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,FluidDescription"
-msgid "Fills its pipe with the fluid you choose at the rate you type in. For testing."
-msgstr "Наполняет трубу выбранной жидкостью с заданной скоростью. Для тестирования."
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,ItemSinkName"
-msgid "Hyper Item Sink"
-msgstr "Поглотитель предметов Hyper"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,ItemSinkDescription"
-msgid "Takes everything its belt brings, up to 240,000 a minute or a limit you type in, and shows the rate. For testing."
-msgstr "Забирает всё, что подаёт лента, до 240 000 в минуту или до заданного предела, и показывает скорость. Для тестирования."
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,FluidSinkName"
-msgid "Hyper Fluid Sink"
-msgstr "Поглотитель жидкости Hyper"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,FluidSinkDescription"
-msgid "Drains its pipe, as fast as it flows or up to a limit you type in, and shows the rate. For testing."
-msgstr "Осушает трубу с максимальной скоростью потока или до заданного предела и показывает скорость. Для тестирования."
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,SubCategory"
-msgid "Spawners"
-msgstr "Источники"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,Schematic"
-msgid "Hyperspawner"
-msgstr "Hyperspawner"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,HyperTab"
-msgid "Hyper"
-msgstr "Hyper"
+msgctxt "Hyperspawner,ConfigDescription"
+msgid "Your own game's preferences; they change nothing for other players."
+msgstr "Настройки только для вашей игры; на других игроков они не влияют."
 
 #: Hyperspawner.cpp
 msgctxt "Hyperspawner,ConfigName"
@@ -126,9 +26,39 @@ msgid "Hyperspawner"
 msgstr "Hyperspawner"
 
 #: Hyperspawner.cpp
-msgctxt "Hyperspawner,ConfigDescription"
-msgid "Your own game's preferences; they change nothing for other players."
-msgstr "Настройки только для вашей игры; на других игроков они не влияют."
+msgctxt "Hyperspawner,Description"
+msgid "Puts the item you choose on its belt at the rate you type in, up to 240,000 a minute. For testing."
+msgstr "Подаёт на ленту выбранный предмет с заданной скоростью, до 240 000 в минуту. Для тестирования."
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,FluidDescription"
+msgid "Fills its pipe with the fluid you choose at the rate you type in. For testing."
+msgstr "Наполняет трубу выбранной жидкостью с заданной скоростью. Для тестирования."
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,FluidLabel"
+msgid "FLUID"
+msgstr "ЖИДКОСТЬ"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,FluidName"
+msgid "Hyper Fluid Spawner"
+msgstr "Источник жидкости Hyper"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,FluidSinkDescription"
+msgid "Drains its pipe, as fast as it flows or up to a limit you type in, and shows the rate. For testing."
+msgstr "Осушает трубу с максимальной скоростью потока или до заданного предела и показывает скорость. Для тестирования."
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,FluidSinkName"
+msgid "Hyper Fluid Sink"
+msgstr "Поглотитель жидкости Hyper"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,HyperTab"
+msgid "Hyper"
+msgstr "Hyper"
 
 #: Hyperspawner.cpp
 msgctxt "Hyperspawner,HyperTabName"
@@ -141,14 +71,89 @@ msgid "Off: the spawners and sinks sit in the Production tab, in their own Spawn
 msgstr "Выкл.: источники и поглотители находятся на вкладке «Производство», в отдельном ряду «Источники».\n\nВкл.: они переносятся на отдельную вкладку Hyper, общую с Hyperbelt и Hyperpipes, если те установлены."
 
 #: Hyperspawner.cpp
-msgctxt "Hyperspawner,NowSink"
-msgid "TAKING: {0} · LIMIT: {1}"
-msgstr "ПОГЛОЩАЕТ: {0} · ПРЕДЕЛ: {1}"
-
-#: Hyperspawner.cpp
 msgctxt "Hyperspawner,Idle"
 msgid "NOW: NOTHING"
 msgstr "СЕЙЧАС: НИЧЕГО"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,ItemLabel"
+msgid "ITEM"
+msgstr "ПРЕДМЕТ"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,ItemSinkDescription"
+msgid "Takes everything its belt brings, up to 240,000 a minute or a limit you type in, and shows the rate. For testing."
+msgstr "Забирает всё, что подаёт лента, до 240 000 в минуту или до заданного предела, и показывает скорость. Для тестирования."
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,ItemSinkName"
+msgid "Hyper Item Sink"
+msgstr "Поглотитель предметов Hyper"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Keys"
+msgid "Enter in the rate box to set · {0} or Esc to close"
+msgstr "Enter в поле скорости — задать · {0} или Esc — закрыть"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,LimitLabel"
+msgid "LIMIT (ITEMS PER MINUTE, 0 = NO LIMIT)"
+msgstr "ПРЕДЕЛ (ПРЕДМЕТОВ В МИНУТУ, 0 = БЕЗ ОГРАНИЧЕНИЙ)"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,LimitLabelFluid"
+msgid "LIMIT (M³ PER MINUTE, 0 = NO LIMIT)"
+msgstr "ПРЕДЕЛ (М³ В МИНУТУ, 0 = БЕЗ ОГРАНИЧЕНИЙ)"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,LookAt"
+msgid "{0}, {1}"
+msgstr "{0}, {1}"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,LookAtNone"
+msgid "Nothing chosen"
+msgstr "Ничего не выбрано"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,LookAtSink"
+msgid "Taking {0}, limit {1}"
+msgstr "Поглощает: {0}, предел: {1}"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Max"
+msgid "Max"
+msgstr "Макс."
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Measured"
+msgid "{0} / min"
+msgstr "{0}/мин"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,MeasuredFluid"
+msgid "{0} m³/min"
+msgstr "{0} м³/мин"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Name"
+msgid "Hyper Item Spawner"
+msgstr "Источник предметов Hyper"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,NoLimit"
+msgid "none (all the belt brings)"
+msgstr "нет (всё, что подаёт лента)"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,NoLimitFluid"
+msgid "none (all the pipe brings)"
+msgstr "нет (всё, что подаёт труба)"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,NoLimitShort"
+msgid "No limit"
+msgstr "Без лимита"
 
 #: Hyperspawner.cpp
 msgctxt "Hyperspawner,Now"
@@ -156,14 +161,9 @@ msgid "NOW: {0}, {1}"
 msgstr "СЕЙЧАС: {0}, {1}"
 
 #: Hyperspawner.cpp
-msgctxt "Hyperspawner,SinkTotalFluid"
-msgid "Taken since built: {0} m³"
-msgstr "Поглощено с момента постройки: {0} м³"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,SinkTotal"
-msgid "Taken since built: {0}"
-msgstr "Поглощено с момента постройки: {0}"
+msgctxt "Hyperspawner,NowSink"
+msgid "TAKING: {0} · LIMIT: {1}"
+msgstr "ПОГЛОЩАЕТ: {0} · ПРЕДЕЛ: {1}"
 
 #: Hyperspawner.cpp
 msgctxt "Hyperspawner,Picked"
@@ -176,24 +176,39 @@ msgid "Picked: nothing (the spawner stops)"
 msgstr "Выбрано: ничего (источник остановится)"
 
 #: Hyperspawner.cpp
-msgctxt "Hyperspawner,Max"
-msgid "Max"
-msgstr "Макс."
+msgctxt "Hyperspawner,Rate"
+msgid "{0} / min"
+msgstr "{0}/мин"
 
 #: Hyperspawner.cpp
-msgctxt "Hyperspawner,NoLimitShort"
-msgid "No limit"
-msgstr "Без лимита"
+msgctxt "Hyperspawner,RateFluid"
+msgid "{0} m³/min"
+msgstr "{0} м³/мин"
 
 #: Hyperspawner.cpp
-msgctxt "Hyperspawner,FluidLabel"
-msgid "FLUID"
-msgstr "ЖИДКОСТЬ"
+msgctxt "Hyperspawner,RateLabel"
+msgid "RATE (ITEMS PER MINUTE, 0 = AS FAST AS THE BELT TAKES)"
+msgstr "СКОРОСТЬ (ПРЕДМЕТОВ В МИНУТУ, 0 = МАКСИМУМ ЛЕНТЫ)"
 
 #: Hyperspawner.cpp
-msgctxt "Hyperspawner,ItemLabel"
-msgid "ITEM"
-msgstr "ПРЕДМЕТ"
+msgctxt "Hyperspawner,RateLabelFluid"
+msgid "RATE (M³ PER MINUTE, 0 = AS FAST AS THE PIPE TAKES)"
+msgstr "СКОРОСТЬ (М³ В МИНУТУ, 0 = МАКСИМУМ ТРУБЫ)"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,RateMax"
+msgid "as fast as the belt takes"
+msgstr "с максимальной скоростью ленты"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,RateMaxFluid"
+msgid "as fast as the pipe takes"
+msgstr "с максимальной скоростью трубы"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Schematic"
+msgid "Hyperspawner"
+msgstr "Hyperspawner"
 
 #: Hyperspawner.cpp
 msgctxt "Hyperspawner,SearchHint"
@@ -206,37 +221,22 @@ msgid "Search fluids"
 msgstr "Поиск жидкостей"
 
 #: Hyperspawner.cpp
-msgctxt "Hyperspawner,LimitLabelFluid"
-msgid "LIMIT (M³ PER MINUTE, 0 = NO LIMIT)"
-msgstr "ПРЕДЕЛ (М³ В МИНУТУ, 0 = БЕЗ ОГРАНИЧЕНИЙ)"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,LimitLabel"
-msgid "LIMIT (ITEMS PER MINUTE, 0 = NO LIMIT)"
-msgstr "ПРЕДЕЛ (ПРЕДМЕТОВ В МИНУТУ, 0 = БЕЗ ОГРАНИЧЕНИЙ)"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,RateLabelFluid"
-msgid "RATE (M³ PER MINUTE, 0 = AS FAST AS THE PIPE TAKES)"
-msgstr "СКОРОСТЬ (М³ В МИНУТУ, 0 = МАКСИМУМ ТРУБЫ)"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,RateLabel"
-msgid "RATE (ITEMS PER MINUTE, 0 = AS FAST AS THE BELT TAKES)"
-msgstr "СКОРОСТЬ (ПРЕДМЕТОВ В МИНУТУ, 0 = МАКСИМУМ ЛЕНТЫ)"
-
-#: Hyperspawner.cpp
 msgctxt "Hyperspawner,Set"
 msgid "Set"
 msgstr "Задать"
 
 #: Hyperspawner.cpp
-msgctxt "Hyperspawner,Keys"
-msgid "Enter in the rate box to set · {0} or Esc to close"
-msgstr "Enter в поле скорости — задать · {0} или Esc — закрыть"
+msgctxt "Hyperspawner,SinkTotal"
+msgid "Taken since built: {0}"
+msgstr "Поглощено с момента постройки: {0}"
 
 #: Hyperspawner.cpp
-msgctxt "Hyperspawner,Cancel"
-msgid "Cancel"
-msgstr "Отмена"
+msgctxt "Hyperspawner,SinkTotalFluid"
+msgid "Taken since built: {0} m³"
+msgstr "Поглощено с момента постройки: {0} м³"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,SubCategory"
+msgid "Spawners"
+msgstr "Источники"
 

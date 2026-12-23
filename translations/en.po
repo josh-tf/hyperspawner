@@ -11,114 +11,14 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: Hyperspawner.cpp
-msgctxt "Hyperspawner,RateMax"
-msgid "as fast as the belt takes"
-msgstr "as fast as the belt takes"
+msgctxt "Hyperspawner,Cancel"
+msgid "Cancel"
+msgstr "Cancel"
 
 #: Hyperspawner.cpp
-msgctxt "Hyperspawner,RateMaxFluid"
-msgid "as fast as the pipe takes"
-msgstr "as fast as the pipe takes"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,Rate"
-msgid "{0} / min"
-msgstr "{0} / min"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,RateFluid"
-msgid "{0} m³/min"
-msgstr "{0} m³/min"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,Measured"
-msgid "{0} / min"
-msgstr "{0} / min"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,MeasuredFluid"
-msgid "{0} m³/min"
-msgstr "{0} m³/min"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,NoLimit"
-msgid "none (all the belt brings)"
-msgstr "none (all the belt brings)"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,NoLimitFluid"
-msgid "none (all the pipe brings)"
-msgstr "none (all the pipe brings)"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,Name"
-msgid "Hyper Item Spawner"
-msgstr "Hyper Item Spawner"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,Description"
-msgid "Puts the item you choose on its belt at the rate you type in, up to 240,000 a minute. For testing."
-msgstr "Puts the item you choose on its belt at the rate you type in, up to 240,000 a minute. For testing."
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,LookAtSink"
-msgid "Taking {0}, limit {1}"
-msgstr "Taking {0}, limit {1}"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,LookAt"
-msgid "{0}, {1}"
-msgstr "{0}, {1}"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,LookAtNone"
-msgid "Nothing chosen"
-msgstr "Nothing chosen"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,FluidName"
-msgid "Hyper Fluid Spawner"
-msgstr "Hyper Fluid Spawner"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,FluidDescription"
-msgid "Fills its pipe with the fluid you choose at the rate you type in. For testing."
-msgstr "Fills its pipe with the fluid you choose at the rate you type in. For testing."
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,ItemSinkName"
-msgid "Hyper Item Sink"
-msgstr "Hyper Item Sink"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,ItemSinkDescription"
-msgid "Takes everything its belt brings, up to 240,000 a minute or a limit you type in, and shows the rate. For testing."
-msgstr "Takes everything its belt brings, up to 240,000 a minute or a limit you type in, and shows the rate. For testing."
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,FluidSinkName"
-msgid "Hyper Fluid Sink"
-msgstr "Hyper Fluid Sink"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,FluidSinkDescription"
-msgid "Drains its pipe, as fast as it flows or up to a limit you type in, and shows the rate. For testing."
-msgstr "Drains its pipe, as fast as it flows or up to a limit you type in, and shows the rate. For testing."
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,SubCategory"
-msgid "Spawners"
-msgstr "Spawners"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,Schematic"
-msgid "Hyperspawner"
-msgstr "Hyperspawner"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,HyperTab"
-msgid "Hyper"
-msgstr "Hyper"
+msgctxt "Hyperspawner,ConfigDescription"
+msgid "Your own game's preferences; they change nothing for other players."
+msgstr "Your own game's preferences; they change nothing for other players."
 
 #: Hyperspawner.cpp
 msgctxt "Hyperspawner,ConfigName"
@@ -126,9 +26,39 @@ msgid "Hyperspawner"
 msgstr "Hyperspawner"
 
 #: Hyperspawner.cpp
-msgctxt "Hyperspawner,ConfigDescription"
-msgid "Your own game's preferences; they change nothing for other players."
-msgstr "Your own game's preferences; they change nothing for other players."
+msgctxt "Hyperspawner,Description"
+msgid "Puts the item you choose on its belt at the rate you type in, up to 240,000 a minute. For testing."
+msgstr "Puts the item you choose on its belt at the rate you type in, up to 240,000 a minute. For testing."
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,FluidDescription"
+msgid "Fills its pipe with the fluid you choose at the rate you type in. For testing."
+msgstr "Fills its pipe with the fluid you choose at the rate you type in. For testing."
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,FluidLabel"
+msgid "FLUID"
+msgstr "FLUID"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,FluidName"
+msgid "Hyper Fluid Spawner"
+msgstr "Hyper Fluid Spawner"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,FluidSinkDescription"
+msgid "Drains its pipe, as fast as it flows or up to a limit you type in, and shows the rate. For testing."
+msgstr "Drains its pipe, as fast as it flows or up to a limit you type in, and shows the rate. For testing."
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,FluidSinkName"
+msgid "Hyper Fluid Sink"
+msgstr "Hyper Fluid Sink"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,HyperTab"
+msgid "Hyper"
+msgstr "Hyper"
 
 #: Hyperspawner.cpp
 msgctxt "Hyperspawner,HyperTabName"
@@ -141,14 +71,89 @@ msgid "Off: the spawners and sinks sit in the Production tab, in their own Spawn
 msgstr "Off: the spawners and sinks sit in the Production tab, in their own Spawners row.\n\nOn: they move to their own Hyper tab, which Hyperbelt and Hyperpipes share when installed."
 
 #: Hyperspawner.cpp
-msgctxt "Hyperspawner,NowSink"
-msgid "TAKING: {0} · LIMIT: {1}"
-msgstr "TAKING: {0} · LIMIT: {1}"
-
-#: Hyperspawner.cpp
 msgctxt "Hyperspawner,Idle"
 msgid "NOW: NOTHING"
 msgstr "NOW: NOTHING"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,ItemLabel"
+msgid "ITEM"
+msgstr "ITEM"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,ItemSinkDescription"
+msgid "Takes everything its belt brings, up to 240,000 a minute or a limit you type in, and shows the rate. For testing."
+msgstr "Takes everything its belt brings, up to 240,000 a minute or a limit you type in, and shows the rate. For testing."
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,ItemSinkName"
+msgid "Hyper Item Sink"
+msgstr "Hyper Item Sink"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Keys"
+msgid "Enter in the rate box to set · {0} or Esc to close"
+msgstr "Enter in the rate box to set · {0} or Esc to close"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,LimitLabel"
+msgid "LIMIT (ITEMS PER MINUTE, 0 = NO LIMIT)"
+msgstr "LIMIT (ITEMS PER MINUTE, 0 = NO LIMIT)"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,LimitLabelFluid"
+msgid "LIMIT (M³ PER MINUTE, 0 = NO LIMIT)"
+msgstr "LIMIT (M³ PER MINUTE, 0 = NO LIMIT)"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,LookAt"
+msgid "{0}, {1}"
+msgstr "{0}, {1}"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,LookAtNone"
+msgid "Nothing chosen"
+msgstr "Nothing chosen"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,LookAtSink"
+msgid "Taking {0}, limit {1}"
+msgstr "Taking {0}, limit {1}"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Max"
+msgid "Max"
+msgstr "Max"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Measured"
+msgid "{0} / min"
+msgstr "{0} / min"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,MeasuredFluid"
+msgid "{0} m³/min"
+msgstr "{0} m³/min"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Name"
+msgid "Hyper Item Spawner"
+msgstr "Hyper Item Spawner"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,NoLimit"
+msgid "none (all the belt brings)"
+msgstr "none (all the belt brings)"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,NoLimitFluid"
+msgid "none (all the pipe brings)"
+msgstr "none (all the pipe brings)"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,NoLimitShort"
+msgid "No limit"
+msgstr "No limit"
 
 #: Hyperspawner.cpp
 msgctxt "Hyperspawner,Now"
@@ -156,14 +161,9 @@ msgid "NOW: {0}, {1}"
 msgstr "NOW: {0}, {1}"
 
 #: Hyperspawner.cpp
-msgctxt "Hyperspawner,SinkTotalFluid"
-msgid "Taken since built: {0} m³"
-msgstr "Taken since built: {0} m³"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,SinkTotal"
-msgid "Taken since built: {0}"
-msgstr "Taken since built: {0}"
+msgctxt "Hyperspawner,NowSink"
+msgid "TAKING: {0} · LIMIT: {1}"
+msgstr "TAKING: {0} · LIMIT: {1}"
 
 #: Hyperspawner.cpp
 msgctxt "Hyperspawner,Picked"
@@ -176,24 +176,39 @@ msgid "Picked: nothing (the spawner stops)"
 msgstr "Picked: nothing (the spawner stops)"
 
 #: Hyperspawner.cpp
-msgctxt "Hyperspawner,Max"
-msgid "Max"
-msgstr "Max"
+msgctxt "Hyperspawner,Rate"
+msgid "{0} / min"
+msgstr "{0} / min"
 
 #: Hyperspawner.cpp
-msgctxt "Hyperspawner,NoLimitShort"
-msgid "No limit"
-msgstr "No limit"
+msgctxt "Hyperspawner,RateFluid"
+msgid "{0} m³/min"
+msgstr "{0} m³/min"
 
 #: Hyperspawner.cpp
-msgctxt "Hyperspawner,FluidLabel"
-msgid "FLUID"
-msgstr "FLUID"
+msgctxt "Hyperspawner,RateLabel"
+msgid "RATE (ITEMS PER MINUTE, 0 = AS FAST AS THE BELT TAKES)"
+msgstr "RATE (ITEMS PER MINUTE, 0 = AS FAST AS THE BELT TAKES)"
 
 #: Hyperspawner.cpp
-msgctxt "Hyperspawner,ItemLabel"
-msgid "ITEM"
-msgstr "ITEM"
+msgctxt "Hyperspawner,RateLabelFluid"
+msgid "RATE (M³ PER MINUTE, 0 = AS FAST AS THE PIPE TAKES)"
+msgstr "RATE (M³ PER MINUTE, 0 = AS FAST AS THE PIPE TAKES)"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,RateMax"
+msgid "as fast as the belt takes"
+msgstr "as fast as the belt takes"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,RateMaxFluid"
+msgid "as fast as the pipe takes"
+msgstr "as fast as the pipe takes"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,Schematic"
+msgid "Hyperspawner"
+msgstr "Hyperspawner"
 
 #: Hyperspawner.cpp
 msgctxt "Hyperspawner,SearchHint"
@@ -206,37 +221,22 @@ msgid "Search fluids"
 msgstr "Search fluids"
 
 #: Hyperspawner.cpp
-msgctxt "Hyperspawner,LimitLabelFluid"
-msgid "LIMIT (M³ PER MINUTE, 0 = NO LIMIT)"
-msgstr "LIMIT (M³ PER MINUTE, 0 = NO LIMIT)"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,LimitLabel"
-msgid "LIMIT (ITEMS PER MINUTE, 0 = NO LIMIT)"
-msgstr "LIMIT (ITEMS PER MINUTE, 0 = NO LIMIT)"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,RateLabelFluid"
-msgid "RATE (M³ PER MINUTE, 0 = AS FAST AS THE PIPE TAKES)"
-msgstr "RATE (M³ PER MINUTE, 0 = AS FAST AS THE PIPE TAKES)"
-
-#: Hyperspawner.cpp
-msgctxt "Hyperspawner,RateLabel"
-msgid "RATE (ITEMS PER MINUTE, 0 = AS FAST AS THE BELT TAKES)"
-msgstr "RATE (ITEMS PER MINUTE, 0 = AS FAST AS THE BELT TAKES)"
-
-#: Hyperspawner.cpp
 msgctxt "Hyperspawner,Set"
 msgid "Set"
 msgstr "Set"
 
 #: Hyperspawner.cpp
-msgctxt "Hyperspawner,Keys"
-msgid "Enter in the rate box to set · {0} or Esc to close"
-msgstr "Enter in the rate box to set · {0} or Esc to close"
+msgctxt "Hyperspawner,SinkTotal"
+msgid "Taken since built: {0}"
+msgstr "Taken since built: {0}"
 
 #: Hyperspawner.cpp
-msgctxt "Hyperspawner,Cancel"
-msgid "Cancel"
-msgstr "Cancel"
+msgctxt "Hyperspawner,SinkTotalFluid"
+msgid "Taken since built: {0} m³"
+msgstr "Taken since built: {0} m³"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,SubCategory"
+msgid "Spawners"
+msgstr "Spawners"
 
