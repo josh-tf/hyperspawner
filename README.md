@@ -4,7 +4,7 @@
 
 [![Get it on ficsit.app](https://img.shields.io/badge/Get%20it%20on-ficsit.app-f28a1e?style=for-the-badge)](https://ficsit.app/mod/Hyperspawner)
 
-An unofficial [Satisfactory](https://www.satisfactorygame.com/) testing mod. Spawners put any item on a belt, or any fluid in a pipe, at a rate you type in: up to 240,000 items a minute, or as fast as the belt or pipe takes them. Sinks take everything they're given, or up to a limit, and show the rate they measure. Made for testing fast logistics such as [Hyperbelt](https://github.com/josh-tf/hyperbelt) and [Teleport Logistics](https://github.com/josh-tf/teleport-logistics). Get it from [GitHub releases](https://github.com/josh-tf/hyperspawner/releases/latest).
+An unofficial [Satisfactory](https://www.satisfactorygame.com/) mod: unlimited items and fluids for testing builds. Spawners put any item on a belt, or any fluid in a pipe, at a rate you type in: up to 240,000 items a minute, or as fast as the belt or pipe takes them. Sinks take everything they're given, or up to a limit, and show the rate they measure. Made for testing fast logistics such as [Hyperbelt](https://github.com/josh-tf/hyperbelt) and [Teleport Logistics](https://github.com/josh-tf/teleport-logistics). Get it from [GitHub releases](https://github.com/josh-tf/hyperspawner/releases/latest).
 
 Built for Satisfactory 1.2.6 (CL520140) with SML 3.12.1. Windows client, plus Windows and Linux dedicated servers.
 
@@ -43,6 +43,8 @@ The translations are AI-made, so some lines may sound wrong. Fixes and new langu
 
 ## See also
 
+Hyperspawner is part of **[the Hyper series](https://github.com/josh-tf/hyper-series)**. That page shows all the mods and how they work together.
+
 - **[Hyperbelt](https://ficsit.app/mod/Hyperbelt)** ([GitHub](https://github.com/josh-tf/hyperbelt)): six tiers of belt and lift plus the Flux, up to 240,000 items a minute.
 - **[Hyperpipes](https://ficsit.app/mod/Hyperpipes)** ([GitHub](https://github.com/josh-tf/hyperpipes)): six tiers of pipe plus the Flux, up to 60,000 m³ of fluid a minute.
 - **[Hypermachines](https://ficsit.app/mod/Hypermachines)** ([GitHub](https://github.com/josh-tf/hypermachines)): every production machine, extractor and generator in six tiers plus the Flux, up to 240,000 items a minute.
@@ -60,10 +62,10 @@ bash scripts/build.sh
 
 `scripts/build.sh --editor-only` compiles the Linux editor build only (about 2 minutes), to check the code. The build imports the models and icons with `scripts/make-assets.py`.
 
-The models come from `scripts/generate-models-blender.py` and the build-menu icons from `scripts/render-icons-blender.py` (Blender 4.3, headless). The banner, logo, lineup and mod icon come from `scripts/make-art.py`.
+The models come from `scripts/generate-models-blender.py` and the build-menu icons from `scripts/render-icons-blender.py` (Blender 4.3, headless). The banner, logo and lineup come from `node scripts/make-banner.mjs`, and the mod icon from `scripts/make-art.py`.
 
 `translations/` holds the text of the mod, one `.po` file per language. English comes from the source, so change it there and run `python3 scripts/localize.py`. To add a language, copy `en.po` to its code (`de.po`, `pt-BR.po`) and translate each `msgstr`. The build compiles them into the mod.
 
 ## Credits
 
-The stock belt and pipe connectors on the models come from the [Satisfactory Modeling Tools](assets/vendor/Satisfactory_ModelingTools/ATTRIBUTION.md), and the model and icon scripts started from [Teleport Logistics](https://github.com/josh-tf/teleport-logistics)' own ([provenance](assets/PROVENANCE.md)). Art is set in Open Sans ([licence](assets/vendor/OpenSans/LICENSE.txt)). Satisfactory and FICSIT belong to Coffee Stain.
+The stock belt and pipe connectors on the models come from the [Satisfactory Modeling Tools](assets/vendor/Satisfactory_ModelingTools/ATTRIBUTION.md), and the model and icon scripts started from [Teleport Logistics](https://github.com/josh-tf/teleport-logistics)' own ([provenance](assets/PROVENANCE.md)). The banner is set in Big Shoulders ([licence](assets/vendor/BigShoulders/OFL.txt)), and the lettering on the models in Open Sans ([licence](assets/vendor/OpenSans/LICENSE.txt)). Satisfactory and FICSIT belong to Coffee Stain.
