@@ -206,6 +206,23 @@ FText UseKey(APlayerController *Player)
     const FText Key = Player ? UFGInputLibrary::GetInputActionNameAsText(Player, FName(TEXT("PlayerActions_Use"))) : FText();
     return Key.IsEmpty() ? FText::FromString(TEXT("E")) : Key;
 }
+
+// The game's black fade in the belt opening (200 by 196 cm), where items appear and vanish. The plane is 198 by 199 cm and faces +Y.
+void Fade(UStaticMeshComponent *Part, USceneComponent *Root)
+{
+    static ConstructorHelpers::FObjectFinderOptional<UStaticMesh> Plane(TEXT("/Game/FactoryGame/Buildable/-Shared/Material/InputFogPlane.InputFogPlane"));
+    static ConstructorHelpers::FObjectFinderOptional<UMaterialInterface> Black(TEXT("/Game/FactoryGame/Buildable/-Shared/Material/InputFog.InputFog"));
+    Part->SetupAttachment(Root);
+    Part->SetStaticMesh(Plane.Get());
+    Part->SetMaterial(0, Black.Get());
+    Part->SetRelativeLocationAndRotation(FVector(190, 0, 182), FRotator(0, -90, 0));
+    Part->SetRelativeScale3D(FVector(.99, 1, .965));
+    Part->SetCollisionProfileName(TEXT("NoCollision"));
+    Part->SetGenerateOverlapEvents(false);
+    Part->SetCastShadow(false);
+    Part->ComponentTags = {TEXT("HologramIgnore"), TEXT("BuildEffectIgnore")};
+    Part->LDMaxDrawDistance = Part->CachedMaxDrawDistance = 25000.f;
+}
 } // namespace
 
 AHyperspawnerBuilding::AHyperspawnerBuilding(const FObjectInitializer &ObjectInitializer)
@@ -248,6 +265,7 @@ AHyperspawnerBuilding::AHyperspawnerBuilding(const FObjectInitializer &ObjectIni
     Output->SetRelativeRotation(FRotator::ZeroRotator);
     Output->SetConnectorClearance(20);
     Output->SetForwardPeekAndGrabToBuildable(true);
+    Fade(CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Fade")), RootComponent);
 }
 
 void AHyperspawnerBuilding::BeginPlay()
@@ -465,6 +483,7 @@ AHyperspawnerItemSink::AHyperspawnerItemSink(const FObjectInitializer &ObjectIni
     Input->SetRelativeLocation(FVector(160, 0, 100));
     Input->SetRelativeRotation(FRotator::ZeroRotator);
     Input->SetConnectorClearance(20);
+    Fade(CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Fade")), RootComponent);
 }
 
 void AHyperspawnerItemSink::BeginPlay()
