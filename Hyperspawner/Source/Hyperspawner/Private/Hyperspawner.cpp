@@ -701,9 +701,9 @@ void UHyperspawnerGameInstanceModule::PlaceInMenu()
                                UHyperspawnerItemSinkDescriptor::StaticClass(), UHyperspawnerFluidSinkDescriptor::StaticClass()})
         if (Category && Where)
             Category->SetObjectPropertyValue_InContainer(Descriptor->GetDefaultObject(), Where);
-    // Inline: after Production's own rows. In the Hyper tab: after Hyperbelt's (1, 2) and Hyperpipes' (3) sections.
+    // Inline: after Production's own rows. In the Hyper tab: last, after every other mod's sections (1 to 71).
     if (Priority)
-        Priority->SetPropertyValue_InContainer(GetMutableDefault<UHyperspawnerSubCategory>(), InTab ? 4.f : 100.f);
+        Priority->SetPropertyValue_InContainer(GetMutableDefault<UHyperspawnerSubCategory>(), InTab ? 80.f : 100.f);
     UE_LOG(LogHyperspawner, Display, TEXT("Build menu: %s (tab %s)"), InTab ? TEXT("Hyper tab") : TEXT("inline"), *GetNameSafe(HyperTab()));
 }
 
