@@ -1,4 +1,4 @@
-// The README / ficsit.app banner, the 1024px logo and the line-up of every building (docs/media), from render-icons-blender.py's
+// The README / ficsit.app banner, the 1024px logo and the line-up of every building (docs/media), from the
 // 1024px renders in assets/renders. Run: node scripts/make-banner.mjs   (see brand.mjs for what it needs)
 import {banner, draw, lineup, logo} from './brand.mjs';
 const render = n => `assets/renders/T_Hyperspawner${n}_512.png`, ink = '#4C5208';

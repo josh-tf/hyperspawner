@@ -62,10 +62,10 @@ bash scripts/build.sh
 
 `scripts/build.sh --editor-only` compiles the Linux editor build only (about 2 minutes), to check the code. The build imports the models and icons with `scripts/make-assets.py`.
 
-The models come from `scripts/generate-models-blender.py` and the build-menu icons from `scripts/render-icons-blender.py` (Blender 4.3, headless). The banner, logo and lineup come from `node scripts/make-banner.mjs`, and the mod icon from `scripts/make-art.py`.
+The models and the build-menu icons are committed as exported ([provenance](assets/PROVENANCE.md)). The banner, logo and lineup come from `node scripts/make-banner.mjs`, and the mod icon from `scripts/make-art.py`.
 
 `translations/` holds the text of the mod, one `.po` file per language. English comes from the source, so change it there and run `python3 scripts/localize.py`. To add a language, copy `en.po` to its code (`de.po`, `pt-BR.po`) and translate each `msgstr`. The build compiles them into the mod.
 
 ## Credits
 
-The stock belt and pipe connectors on the models come from the [Satisfactory Modeling Tools](assets/vendor/Satisfactory_ModelingTools/ATTRIBUTION.md), and the model and icon scripts started from [Teleport Logistics](https://github.com/josh-tf/teleport-logistics)' own ([provenance](assets/PROVENANCE.md)). The banner is set in Big Shoulders ([licence](assets/vendor/BigShoulders/OFL.txt)), and the lettering on the models in Open Sans ([licence](assets/vendor/OpenSans/LICENSE.txt)). Satisfactory and FICSIT belong to Coffee Stain.
+The banner is set in Big Shoulders ([licence](assets/vendor/BigShoulders/OFL.txt)). Satisfactory and FICSIT belong to Coffee Stain.

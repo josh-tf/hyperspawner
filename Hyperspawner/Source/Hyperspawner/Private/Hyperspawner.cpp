@@ -225,7 +225,11 @@ AHyperspawnerBuilding::AHyperspawnerBuilding(const FObjectInitializer &ObjectIni
     mHasFactory_PeekOutput = true;
     if (!RootComponent)
         SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("HyperspawnerRoot")));
-    // Our model (Teleport Logistics' Item Output to start with, assets/PROVENANCE.md), port on its +X face. The editor
+    // Room for the model and what joins it (every spawner and sink is the same size).
+    FFGClearanceData Clearance;
+    Clearance.ClearanceBox = FBox(FVector(-200, -150, 0), FVector(300, 150, 400));
+    mClearanceData = {Clearance};
+    // Our model (assets/PROVENANCE.md), port on its +X face. The editor
     // loads this class before the build imports the model, so the game's storage container stands in until then.
     Mesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("MainMesh"));
     Mesh->SetupAttachment(RootComponent);
@@ -409,7 +413,7 @@ AHyperspawnerFluid::AHyperspawnerFluid(const FObjectInitializer &ObjectInitializ
     mHasFactory_GrabOutput = mHasFactory_PeekOutput = false;
     mHasFactory_PushPipeOutput = true;
     mHasPipeOutput = true;
-    // Our model (Teleport Logistics' Fluid Output to start with), pipe port on its +X face; the game's Fluid Buffer
+    // Our model, pipe port on its +X face; the game's Fluid Buffer
     // tank stands in before the build imports it.
     static ConstructorHelpers::FObjectFinderOptional<UStaticMesh> Model(TEXT("/Hyperspawner/Models/SM_HyperspawnerFluid.SM_HyperspawnerFluid"));
     static ConstructorHelpers::FObjectFinderOptional<UStaticMesh> Tank(

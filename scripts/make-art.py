@@ -1,7 +1,7 @@
 """Hyperspawner's icons (make-banner.mjs draws the banner, logo and line-up):
-  assets/icons/T_Hyperspawner*_256.png    build-menu icons, Lanczos from render-icons-blender.py's 512 px renders
+  assets/icons/T_Hyperspawner*_256.png    build-menu icons, Lanczos from the 512 px ones
   Hyperspawner/Resources/Icon128.png       the Mod Manager / mod list mark, white on transparent
-Run after render-icons-blender.py (512 px into assets/icons, and 1024 px into assets/renders):
+Run after new 512 px icons:
   uv run --with pillow python scripts/make-art.py
 """
 from pathlib import Path
