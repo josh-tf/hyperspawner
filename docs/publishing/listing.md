@@ -54,4 +54,4 @@ The translations are AI-made, so some lines may sound wrong. Fixes and new langu
 
 ## Credits
 
-The stock belt and pipe connectors on the models come from the Satisfactory Modeling Tools. Satisfactory and FICSIT belong to Coffee Stain; this is an unofficial mod.
+Satisfactory and FICSIT belong to Coffee Stain; this is an unofficial mod.

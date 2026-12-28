@@ -1,8 +1,7 @@
 """Run inside the CSS Unreal Editor: imports the four models into /Hyperspawner/Models and their build-menu icons into /Hyperspawner/Icons.
 
-The meshes come from scripts/generate-models-blender.py (assets/PROVENANCE.md). Their material slots bind to the game's
-own factory and decal materials; TL's screen and lettering slots take the plain factory material, so nothing of
-TL's branding shows.
+assets/PROVENANCE.md says where the meshes come from. Their material slots bind to the game's own factory and decal materials,
+and to a lamp of ours: green on the spawners, red on the sinks.
 """
 from pathlib import Path
 import json
@@ -23,12 +22,55 @@ def native(path):
 factory = native("/Game/FactoryGame/-Shared/Material/MI_Factory_Base_01.MI_Factory_Base_01")
 materials = {
     "factory": factory,
-    "signal": factory,
-    "screen": factory,
-    "decal_custom": factory,
-    "decal_color": native("/Game/FactoryGame/Buildable/-Shared/Material/DecalColor_Masked.DecalColor_Masked"),
-    "decal_normal": native("/Game/FactoryGame/Buildable/-Shared/Material/Decal_Normal.Decal_Normal"),
+    "decal": native("/Game/FactoryGame/Buildable/-Shared/Material/DecalColor_Masked.DecalColor_Masked"),
+    "panel": native("/Game/FactoryGame/Buildable/-Shared/Material/Decal_Normal.Decal_Normal"),
 }
+
+L = unreal.MaterialEditingLibrary
+
+
+def lamp(name, colour):
+    """The game's Dimensional Depot material with flat textures and a colour of ours, as Hyperstorage's lights. Every inherited
+    parameter is set on the instance itself: the build gun's materialise effect copies only an instance's own."""
+    parent = native("/Game/FactoryGame/Buildable/Factory/CentralStorage/Material/MI_CentralStorage_01")
+    material = tools.create_asset("MI_HyperspawnerLight" + name, "/Hyperspawner/Models", unreal.MaterialInstanceConstant,
+                                  unreal.MaterialInstanceConstantFactoryNew())
+    if material is None:
+        raise RuntimeError("Could not create the lamp " + name)
+    L.set_material_instance_parent(material, parent)
+    for kind in ("texture", "scalar", "vector"):
+        get = getattr(L, "get_material_instance_%s_parameter_value" % kind)
+        put = getattr(L, "set_material_instance_%s_parameter_value" % kind)
+        for parameter in getattr(L, "get_%s_parameter_names" % kind)(parent):
+            put(material, parameter, get(material, parameter))
+    for parameter, file, compression in (("Albedo", name + "_BC", None), ("ReflectionMap", "_Refl", unreal.TextureCompressionSettings.TC_MASKS),
+                                         ("AOMasks", "_AOMasks", unreal.TextureCompressionSettings.TC_MASKS),
+                                         ("Normal", "_N", unreal.TextureCompressionSettings.TC_NORMALMAP)):
+        path = "/Hyperspawner/Models/T_HyperspawnerLight" + file
+        if not unreal.EditorAssetLibrary.does_asset_exist(path):
+            task = unreal.AssetImportTask()
+            task.filename, task.destination_path = str(root.parent / f"T_HyperspawnerLight{file}.png"), "/Hyperspawner/Models"
+            task.automated = task.replace_existing = True
+            tools.import_asset_tasks([task])
+        texture = native(path)
+        if compression:
+            texture.set_editor_property("srgb", False)
+            texture.set_editor_property("compression_settings", compression)
+        unreal.EditorAssetLibrary.save_loaded_asset(texture, False)
+        L.set_material_instance_texture_parameter_value(material, parameter, texture)
+        if L.get_material_instance_texture_parameter_value(material, parameter) != texture:
+            raise RuntimeError(f"The lamp {name} did not take its {parameter}")
+    glow = unreal.LinearColor(*[(channel / 255) ** 2.2 for channel in colour], 1.0)  # at or below 1: brighter washes out
+    L.set_material_instance_vector_parameter_value(material, "Emissive Color", glow)
+    kept = L.get_material_instance_vector_parameter_value(material, "Emissive Color")
+    if max(abs(kept.r - glow.r), abs(kept.g - glow.g), abs(kept.b - glow.b)) > .01:
+        raise RuntimeError(f"The lamp {name} did not take its colour")
+    L.update_material_instance(material)
+    unreal.EditorAssetLibrary.save_loaded_asset(material, False)
+    return material
+
+
+lamps = {"Spawn": lamp("Spawn", (70, 255, 90)), "Sink": lamp("Sink", (255, 60, 45))}
 
 tasks = []
 for name in models:
@@ -47,6 +89,8 @@ for name in models:
     options.import_textures = False
     options.static_mesh_import_data.combine_meshes = True
     options.static_mesh_import_data.auto_generate_collision = False
+    options.static_mesh_import_data.generate_lightmap_u_vs = False
+    options.static_mesh_import_data.normal_import_method = unreal.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS
     options.static_mesh_import_data.import_mesh_lods = False
     task.options = options
     task.factory = unreal.FbxFactory()
@@ -60,25 +104,33 @@ for name in models:
     mesh = unreal.EditorAssetLibrary.load_asset(path)
     if not isinstance(mesh, unreal.StaticMesh):
         raise RuntimeError("Import failed: " + path)
+    bounds = mesh.get_bounding_box()
+    for got, wanted in zip((bounds.min, bounds.max), collision[name]["bounds"]):
+        if max(abs(a - b) for a, b in zip((got.x, got.y, got.z), wanted)) > 2:
+            raise RuntimeError(f"{path} was imported with the wrong size or axes: {bounds}")
+    materials["light"] = lamps["Sink" if name.endswith("Sink") else "Spawn"]
     slots = mesh.get_editor_property("static_materials")
     for index, slot in enumerate(slots):
         slot_name = str(slot.get_editor_property("material_slot_name"))
         if slot_name not in materials:
             raise RuntimeError(f"Unexpected material slot {slot_name} on {path}")
         mesh.set_material(index, materials[slot_name])
-    # TL's hand-placed collision boxes, so you can walk around it and the build gun hits it.
+    # Collision boxes, so you can walk around it and the build gun hits it.
     editor.remove_collisions(mesh)
     body = mesh.get_editor_property("body_setup")
     geometry = unreal.KAggregateGeom()
     boxes = []
-    for spec in collision[name]:
+    for spec in collision[name]["boxes"]:
         box = unreal.KBoxElem()
         box.set_editor_property("center", unreal.Vector(*spec["center"]))
         for axis, size in zip(("x", "y", "z"), spec["size"]):
             box.set_editor_property(axis, size)
+        box.set_editor_property("rotation", unreal.Rotator(roll=0, pitch=-spec["turn"], yaw=spec["yaw"]))
         boxes.append(box)
     geometry.set_editor_property("box_elems", boxes)
     body.set_editor_property("agg_geom", geometry)
+    if editor.get_simple_collision_count(mesh) != len(boxes):
+        raise RuntimeError(path + " did not keep its collision boxes")
     for level in (1, 2):
         source = str(root / "lods" / f"SM_Hyperspawner{name}_LOD{level}.obj")
         if editor.import_lod(mesh, level, source) != level:
@@ -86,7 +138,7 @@ for name in models:
     editor.set_lod_screen_sizes(mesh, [1.0, .10, .035])
     if not unreal.EditorAssetLibrary.save_loaded_asset(mesh):
         raise RuntimeError("Could not save " + path)
-# Build-menu icons (scripts/render-icons-blender.py, then make-art.py), as Hyperbelt imports its icons.
+# Build-menu icons (their 256 px by make-art.py), as Hyperbelt imports its icons.
 icons = Path(__file__).resolve().parents[1] / "assets" / "icons"
 icon_tasks = []
 for name in models:
