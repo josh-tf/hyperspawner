@@ -67,8 +67,8 @@ msgstr "Показувати на вкладці Hyper у меню будівн�
 
 #: Hyperspawner.cpp
 msgctxt "Hyperspawner,HyperTabTip"
-msgid "Off: the spawners and sinks sit in the Production tab, in their own Spawners row.\n\nOn: they move to their own Hyper tab, which Hyperbelt and Hyperpipes share when installed."
-msgstr "Вимк.: джерела й поглиначі розташовані на вкладці «Виробництво», в окремому ряду «Джерела».\n\nУвімк.: вони переходять на окрему вкладку Hyper, спільну з Hyperbelt і Hyperpipes, якщо їх установлено."
+msgid "Off: the spawners and sinks sit in the Production tab, in their own Spawners row.\n\nOn: they move to their own Hyper tab, which the other Hyper mods share when installed."
+msgstr "Вимк.: джерела й поглиначі розташовані на вкладці «Виробництво», в окремому ряду «Джерела».\n\nУвімк.: вони переходять на окрему вкладку Hyper, спільну з іншими модами Hyper, якщо їх установлено."
 
 #: Hyperspawner.cpp
 msgctxt "Hyperspawner,Idle"

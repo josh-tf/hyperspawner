@@ -14,7 +14,7 @@ Spawners put any item on a belt, or any fluid in a pipe, at a rate you type in: 
 
 All four are free and unlocked from the start, in the build menu under **Production > Spawners**.
 
-Prefer one place for them all? Turn on **Show in the Hyper build menu tab** in pause menu > **Mods** > **Hyperspawner**. It's shared with Hyperbelt and Hyperpipes.
+Prefer one place for them all? Turn on **Show in the Hyper build menu tab** in pause menu > **Mods** > **Hyperspawner**. It's shared with the other Hyper mods.
 
 ## Quick start
 

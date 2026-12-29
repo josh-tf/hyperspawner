@@ -684,7 +684,7 @@ UHyperspawnerConfig::UHyperspawnerConfig()
     Tab->DisplayName = NSLOCTEXT("Hyperspawner", "HyperTabName", "Show in the Hyper build menu tab");
     Tab->Tooltip = NSLOCTEXT("Hyperspawner", "HyperTabTip",
                              "Off: the spawners and sinks sit in the Production tab, in their own Spawners row.\n\nOn: they move to their own "
-                             "Hyper tab, which Hyperbelt and Hyperpipes share when installed.");
+                             "Hyper tab, which the other Hyper mods share when installed.");
     Tab->DefaultValue = Tab->Value = false;
     Section->SectionProperties.Add(HyperTabKey, Tab);
     RootSection = Section;

@@ -67,8 +67,8 @@ msgstr "Im Baumenü unter „Hyper“ anzeigen"
 
 #: Hyperspawner.cpp
 msgctxt "Hyperspawner,HyperTabTip"
-msgid "Off: the spawners and sinks sit in the Production tab, in their own Spawners row.\n\nOn: they move to their own Hyper tab, which Hyperbelt and Hyperpipes share when installed."
-msgstr "Aus: Spawner und Vernichter stehen in der Registerkarte „Produktion“ in einer eigenen Reihe „Spawner“.\n\nAn: Sie kommen in eine eigene Registerkarte „Hyper“, die sich auch Hyperbelt und Hyperpipes teilen, falls installiert."
+msgid "Off: the spawners and sinks sit in the Production tab, in their own Spawners row.\n\nOn: they move to their own Hyper tab, which the other Hyper mods share when installed."
+msgstr "Aus: Spawner und Vernichter stehen in der Registerkarte „Produktion“ in einer eigenen Reihe „Spawner“.\n\nAn: Sie kommen in eine eigene Registerkarte „Hyper“, die sich auch die anderen Hyper-Mods teilen, falls installiert."
 
 #: Hyperspawner.cpp
 msgctxt "Hyperspawner,Idle"
