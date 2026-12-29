@@ -135,7 +135,7 @@ for name in models:
         source = str(root / "lods" / f"SM_Hyperspawner{name}_LOD{level}.obj")
         if editor.import_lod(mesh, level, source) != level:
             raise RuntimeError("LOD import failed: " + source)
-    editor.set_lod_screen_sizes(mesh, [1.0, .10, .035])
+    editor.set_lod_screen_sizes(mesh, [1.0, .25, .08])
     if not unreal.EditorAssetLibrary.save_loaded_asset(mesh):
         raise RuntimeError("Could not save " + path)
 # Build-menu icons (their 256 px by make-art.py), as Hyperbelt imports its icons.
