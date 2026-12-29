@@ -67,8 +67,8 @@ msgstr "Mostra nella scheda Hyper del menu di costruzione"
 
 #: Hyperspawner.cpp
 msgctxt "Hyperspawner,HyperTabTip"
-msgid "Off: the spawners and sinks sit in the Production tab, in their own Spawners row.\n\nOn: they move to their own Hyper tab, which Hyperbelt and Hyperpipes share when installed."
-msgstr "Disattivato: le sorgenti e gli assorbitori si trovano nella scheda Produzione, nella propria riga Sorgenti.\n\nAttivato: passano nella propria scheda Hyper, condivisa con Hyperbelt e Hyperpipes se installati."
+msgid "Off: the spawners and sinks sit in the Production tab, in their own Spawners row.\n\nOn: they move to their own Hyper tab, which the other Hyper mods share when installed."
+msgstr "Disattivato: le sorgenti e gli assorbitori si trovano nella scheda Produzione, nella propria riga Sorgenti.\n\nAttivato: passano nella propria scheda Hyper, condivisa con le altre mod Hyper se installate."
 
 #: Hyperspawner.cpp
 msgctxt "Hyperspawner,Idle"

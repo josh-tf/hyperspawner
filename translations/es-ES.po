@@ -67,8 +67,8 @@ msgstr "Mostrar en la pestaña Hyper del menú de construcción"
 
 #: Hyperspawner.cpp
 msgctxt "Hyperspawner,HyperTabTip"
-msgid "Off: the spawners and sinks sit in the Production tab, in their own Spawners row.\n\nOn: they move to their own Hyper tab, which Hyperbelt and Hyperpipes share when installed."
-msgstr "Desactivado: los generadores y sumideros aparecen en la pestaña Producción, en su propia fila Generadores.\n\nActivado: pasan a su propia pestaña Hyper, que comparten con Hyperbelt y Hyperpipes si están instalados."
+msgid "Off: the spawners and sinks sit in the Production tab, in their own Spawners row.\n\nOn: they move to their own Hyper tab, which the other Hyper mods share when installed."
+msgstr "Desactivado: los generadores y sumideros aparecen en la pestaña Producción, en su propia fila Generadores.\n\nActivado: pasan a su propia pestaña Hyper, que comparten con los demás mods Hyper si están instalados."
 
 #: Hyperspawner.cpp
 msgctxt "Hyperspawner,Idle"

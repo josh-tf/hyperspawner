@@ -67,8 +67,8 @@ msgstr "顯示在建造選單的 Hyper 分頁中"
 
 #: Hyperspawner.cpp
 msgctxt "Hyperspawner,HyperTabTip"
-msgid "Off: the spawners and sinks sit in the Production tab, in their own Spawners row.\n\nOn: they move to their own Hyper tab, which Hyperbelt and Hyperpipes share when installed."
-msgstr "關閉：生成器和回收槽位於「生產」分頁中獨立的「生成器」一欄。\n\n開啟：它們會移至獨立的 Hyper 分頁；若已安裝 Hyperbelt 和 Hyperpipes，則共用該分頁。"
+msgid "Off: the spawners and sinks sit in the Production tab, in their own Spawners row.\n\nOn: they move to their own Hyper tab, which the other Hyper mods share when installed."
+msgstr "關閉：生成器和回收槽位於「生產」分頁中獨立的「生成器」一欄。\n\n開啟：它們會移至獨立的 Hyper 分頁；若已安裝其他 Hyper 系列模組，則共用該分頁。"
 
 #: Hyperspawner.cpp
 msgctxt "Hyperspawner,Idle"
