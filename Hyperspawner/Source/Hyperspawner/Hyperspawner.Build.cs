@@ -14,5 +14,8 @@ public class Hyperspawner : ModuleRules
             "NavigationSystem", "AIModule", "GameplayTasks", "RenderCore", "CinematicCamera",
             "Foliage", "GameplayTags"
         });
+        // scripts/self-test.sh: the in-game checks (Private/SelfTest.inl) are compiled into test builds only.
+        bool SelfTest = System.Environment.GetEnvironmentVariable("HYPERSPAWNER_SELFTEST") == "1";
+        PublicDefinitions.Add("HYPERSPAWNER_SELFTEST=" + (SelfTest ? "1" : "0"));
     }
 }

@@ -648,12 +648,20 @@ UHyperspawnerSchematic::UHyperspawnerSchematic()
     mUnlocks.Add(CreateDefaultSubobject<UHyperspawnerUnlock>(TEXT("HyperspawnerRecipe")));
 }
 
+#if HYPERSPAWNER_SELFTEST
+#include "SelfTest.inl"
+#endif
+
 AHyperspawnerSubsystem::AHyperspawnerSubsystem() { ReplicationPolicy = ESubsystemReplicationPolicy::SpawnOnServer; }
 
 void AHyperspawnerSubsystem::BeginPlay()
 {
     Super::BeginPlay();
     Unlock();
+#if HYPERSPAWNER_SELFTEST
+    FTimerHandle Test;
+    GetWorldTimerManager().SetTimer(Test, FTimerDelegate::CreateWeakLambda(this, [this] { MakeShared<FHyperspawnerSelfTest>(this)->Start(); }), 5.f, false);
+#endif
 }
 
 void AHyperspawnerSubsystem::Unlock()

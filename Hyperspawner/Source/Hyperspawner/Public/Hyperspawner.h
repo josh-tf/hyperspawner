@@ -24,6 +24,7 @@ UCLASS()
 class HYPERSPAWNER_API AHyperspawnerBuilding : public AFGBuildableFactory
 {
     GENERATED_BODY()
+    friend struct FHyperspawnerSelfTest; // Private/SelfTest.inl, in test builds only
   public:
     AHyperspawnerBuilding(const FObjectInitializer &ObjectInitializer);
     virtual void BeginPlay() override;
