@@ -70,6 +70,8 @@ bash scripts/build.sh
 
 `scripts/build.sh --editor-only` compiles the Linux editor build only (about 2 minutes), to check the code. The build imports the models and icons with `scripts/make-assets.py`.
 
+`scripts/self-test.sh` builds a Linux server version with in-game checks (`Private/SelfTest.inl`) into `out/`, after a full build. On a new game it joins spawners to sinks with belts and pipes and counts what they move; on that game saved and loaded again it checks the settings came back. The results are the `SELFTEST` lines in the server's log. Never ship that build.
+
 The models and the build-menu icons are committed as exported ([provenance](assets/PROVENANCE.md)). The banner, logo and lineup come from `node scripts/make-banner.mjs`, and the mod icon from `scripts/make-art.py`.
 
 `translations/` holds the text of the mod, one `.po` file per language. English comes from the source, so change it there and run `python3 scripts/localize.py`. To add a language, copy `en.po` to its code (`de.po`, `pt-BR.po`) and translate each `msgstr`. The build compiles them into the mod.
