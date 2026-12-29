@@ -42,6 +42,11 @@ class HYPERSPAWNER_API AHyperspawnerBuilding : public AFGBuildableFactory
     /** Whether this spawner can make Class. */
     bool CanSpawn(const UClass *Class) const;
 
+    /** For Hypermonitors, which finds it by this name and shape (its docs/design.md, "Other mods"): all it ever moved
+     *  (items, or m³), its limit a minute, and what. */
+    UFUNCTION()
+    void GetFlowReading(double &Moved, float &Most, float &Content, float &MaxContent, bool &bFluid, bool &bOff, TSubclassOf<UFGItemDescriptor> &Kind) const;
+
     /** Server: what to spawn and how fast. PerMinute 0 means as fast as the belt takes. */
     void Configure(TSubclassOf<UFGItemDescriptor> Item, float PerMinute);
 
@@ -72,12 +77,14 @@ class HYPERSPAWNER_API AHyperspawnerBuilding : public AFGBuildableFactory
     // exactly the spawner's rate can't make up a slot it found empty, and without the lead 240,000 delivered 238,950.
     int64 Allowed() const;
     void Restart(); // under Lock: count from now
-    /** Records Units moved: the limiter's count and the running total. Takes the lock. */
-    void Moved(int64 Units);
+    /** Records Units moved: the limiter's count and the running total; a sink also says what. Takes the lock. */
+    void Moved(int64 Units, TSubclassOf<UFGItemDescriptor> What = nullptr);
     /** Units the limiter lets through now, at most Ceiling (the whole Ceiling when there's no limit). Takes the lock. */
     int64 Budget(int64 Ceiling) const;
 
   private:
+    UPROPERTY(Transient)
+    TSubclassOf<UFGItemDescriptor> LastTaken; // under Lock, sinks: the last item or fluid
     int64 Counted = 0;      // under Lock: units moved, before the next window folds them into Total
     double WindowStart = -1; // game time the current measuring window began
     static constexpr double Window = 3.0;

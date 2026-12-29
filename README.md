@@ -32,6 +32,14 @@ Rates are counted against game time, so a spawner set to 240,000 delivers 240,00
 
 Use the same mod version on host and clients, and keep a backup of saves you test with.
 
+## Works with
+
+None of these are needed, but they work well together:
+
+- **[Hyperbelt](https://github.com/josh-tf/hyperbelt)**: a spawner fills a Hyperbelt Flux at 240,000 items a minute.
+- **[Hyperpipes](https://github.com/josh-tf/hyperpipes)**: Fluid Spawners deliver as fast as the pipe takes it.
+- **[Hypermonitors](https://github.com/josh-tf/hypermonitors)**: from Hypermonitors 0.5.2 and Hyperspawner 0.3.1, a monitor on a spawner or sink shows its item, its rate against the one you set, and why it has stopped.
+
 ## Help translate
 
 Versions after 0.1.3 follow your game's language. Hyperspawner comes in English, German, French, Italian, Spanish, Brazilian Portuguese, Polish, Russian, Ukrainian, Japanese, Korean, and Simplified and Traditional Chinese.

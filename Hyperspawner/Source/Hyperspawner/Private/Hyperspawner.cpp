@@ -315,9 +315,22 @@ void AHyperspawnerBuilding::Restart()
     Sent = 0;
 }
 
-void AHyperspawnerBuilding::Moved(int64 Units)
+void AHyperspawnerBuilding::GetFlowReading(double &Moved, float &Most, float &Content, float &MaxContent, bool &bFluid, bool &bOff, TSubclassOf<UFGItemDescriptor> &Kind) const
 {
     FScopeLock Guard(&Lock);
+    bFluid = IsFluid();
+    Moved = double(Total + Counted) / (bFluid ? 1000.0 : 1.0); // it counts litres
+    Most = PerMinute;
+    Content = MaxContent = 0.f; // it holds nothing
+    bOff = false;
+    Kind = IsSink() ? LastTaken : Item;
+}
+
+void AHyperspawnerBuilding::Moved(int64 Units, TSubclassOf<UFGItemDescriptor> What)
+{
+    FScopeLock Guard(&Lock);
+    if (What)
+        LastTaken = What;
     if (PerMinute > 0)
         Sent += Units;
     Counted += Units;
@@ -505,7 +518,7 @@ void AHyperspawnerItemSink::Factory_CollectInput_Implementation()
     while (Taken < Want && Input->Factory_GrabOutput(Grabbed, Offset))
         ++Taken;
     if (Taken)
-        Moved(Taken);
+        Moved(Taken, Grabbed.GetItemClass());
 }
 
 AHyperspawnerFluidSink::AHyperspawnerFluidSink(const FObjectInitializer &ObjectInitializer)
@@ -544,7 +557,7 @@ void AHyperspawnerFluidSink::Factory_PullPipeInput_Implementation(float Dt)
     const int64 Want = Budget(PortTickLitres); // litres
     FInventoryStack Pulled;
     if (Want > 0 && Pipe->Factory_PullPipeInput(Dt * PipeDtScale, Pulled, nullptr, int32(Want)) && Pulled.NumItems > 0)
-        Moved(Pulled.NumItems);
+        Moved(Pulled.NumItems, Pulled.Item.GetItemClass());
 }
 
 UHyperspawnerSubCategory::UHyperspawnerSubCategory()
