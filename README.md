@@ -17,7 +17,7 @@ Built for Satisfactory 1.2.6 (CL520140) with SML 3.12.1. Windows client, plus Wi
 3. Use the building (the interact key) to set it up:
    - **Spawners:** pick an item or fluid, type a rate and press **Set**. A rate of 0 means as fast as the belt or pipe takes it.
    - **Sinks:** type a limit, or 0 for no limit. The window shows the rate it's taking, updated every 3 seconds, and the total since it was built.
-4. The interact key, Esc or the × closes the window. Look at a building to see what it's doing.
+4. The interact key, Esc or the × closes the window. Tab moves between its buttons and fields, and Enter or Space presses the button with the white outline. Look at a building to see what it's doing.
 
 | Building | Moves | Rate |
 | --- | --- | --- |

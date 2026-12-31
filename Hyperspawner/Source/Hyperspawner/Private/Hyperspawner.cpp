@@ -8,6 +8,8 @@
 #include "UObject/ConstructorHelpers.h"
 
 #include "Brushes/SlateColorBrush.h"
+#include "Brushes/SlateRoundedBoxBrush.h"
+#include "Rendering/DrawElements.h"
 #include "Brushes/SlateImageBrush.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/Font.h"
@@ -773,6 +775,8 @@ namespace
 FLinearColor Hex(const TCHAR *Value) { return FLinearColor(FColor::FromHex(Value)); }
 const FLinearColor TextPrimary = Hex(TEXT("E8E8E8")), TextMuted = Hex(TEXT("ADADAD")), FicsitOrange = Hex(TEXT("E8963C"));
 const FLinearColor Panel = Hex(TEXT("202021")), PanelRaised = Hex(TEXT("333333"));
+// Lighter than the panels, and a darker orange that white text reads on.
+const FLinearColor ButtonGrey = Hex(TEXT("414141")), ButtonOrange = Hex(TEXT("8F5015"));
 FSlateFontInfo Font(float Size, bool bBold = false)
 {
     Size *= .9f;
@@ -784,14 +788,36 @@ TSharedRef<STextBlock> Text(const FText &Value, float Size = 15, FLinearColor Co
 {
     return SNew(STextBlock).Text(Value).Font(Font(Size, bBold)).ColorAndOpacity(Color).AutoWrapText(true);
 }
+/** A button for the keyboard too: the game never draws the focus, and leaves Enter and Space out of its menus. */
+class SHyperspawnerButton : public SButton
+{
+  public:
+    virtual FReply OnKeyDown(const FGeometry &Geometry, const FKeyEvent &Key) override
+    {
+        if (Key.GetKey() != EKeys::Enter && Key.GetKey() != EKeys::SpaceBar)
+            return SButton::OnKeyDown(Geometry, Key);
+        return Key.IsRepeat() ? FReply::Handled() : ExecuteOnClick();
+    }
+    virtual int32 OnPaint(const FPaintArgs &Args, const FGeometry &Geometry, const FSlateRect &Culling, FSlateWindowElementList &Out, int32 Layer, const FWidgetStyle &Parent, bool bParentEnabled) const override
+    {
+        Layer = SButton::OnPaint(Args, Geometry, Culling, Out, Layer, Parent, bParentEnabled);
+        // Not after a click.
+        if (HasAnyUserFocus().Get(EFocusCause::Cleared) != EFocusCause::Navigation)
+            return Layer;
+        static const FSlateRoundedBoxBrush Ring(FLinearColor::Transparent, 0.f, FLinearColor::White, 2.f);
+        FSlateDrawElement::MakeBox(Out, ++Layer, Geometry.ToPaintGeometry(), &Ring, ESlateDrawEffect::None, FLinearColor::Transparent);
+        return Layer;
+    }
+};
+// Shades of the button's own colour, its ButtonColorAndOpacity.
 const FButtonStyle &ButtonStyle()
 {
     static FButtonStyle Style = [] {
         FButtonStyle V;
-        V.SetNormal(FSlateColorBrush(PanelRaised));
-        V.SetHovered(FSlateColorBrush(Hex(TEXT("505050"))));
-        V.SetPressed(FSlateColorBrush(FicsitOrange));
-        V.SetDisabled(FSlateColorBrush(Hex(TEXT("242424"))));
+        V.SetNormal(FSlateColorBrush(FLinearColor::White));
+        V.SetHovered(FSlateColorBrush(FLinearColor(1.5f, 1.5f, 1.5f)));
+        V.SetPressed(FSlateColorBrush(FLinearColor(2.2f, 2.2f, 2.2f)));
+        V.SetDisabled(FSlateColorBrush(FLinearColor(.4f, .4f, .4f)));
         V.SetNormalPadding(FMargin(10, 5));
         V.SetPressedPadding(FMargin(10, 5));
         return V;
@@ -805,7 +831,7 @@ const FEditableTextBoxStyle &InputStyle()
         V.SetFont(Font(20)).SetForegroundColor(TextPrimary).SetFocusedForegroundColor(TextPrimary).SetBackgroundColor(FLinearColor::White).SetPadding(FMargin(12, 8));
         V.SetBackgroundImageNormal(FSlateColorBrush(Hex(TEXT("141414"))));
         V.SetBackgroundImageHovered(FSlateColorBrush(Hex(TEXT("202020"))));
-        V.SetBackgroundImageFocused(FSlateColorBrush(Hex(TEXT("3A2F22"))));
+        V.SetBackgroundImageFocused(FSlateRoundedBoxBrush(Hex(TEXT("3A2F22")), 0.f, FicsitOrange, 2.f));
         V.SetBackgroundImageReadOnly(FSlateColorBrush(Hex(TEXT("242424"))));
         return V;
     }();
@@ -817,14 +843,14 @@ TSharedRef<SWidget> Surface(const TSharedRef<SWidget> &Body, FLinearColor Color 
 }
 TSharedRef<SWidget> Action(const FText &Label, TFunction<FReply()> Callback, bool bPrimary = false)
 {
-    return SNew(SButton)
+    return SNew(SHyperspawnerButton)
         .ButtonStyle(&ButtonStyle())
         .ContentPadding(FMargin(10, 5))
-        .ButtonColorAndOpacity(bPrimary ? FicsitOrange : FLinearColor::White)
+        .ButtonColorAndOpacity(bPrimary ? ButtonOrange : ButtonGrey)
         .HAlign(HAlign_Center)
         .OnClicked_Lambda([Callback] { return Callback(); })
             [SNew(SScaleBox).Stretch(EStretch::ScaleToFit).StretchDirection(EStretchDirection::DownOnly)
-                 [SNew(STextBlock).Text(Label).Font(Font(14)).ColorAndOpacity(TextPrimary)]];
+                 [SNew(STextBlock).Text(Label).Font(Font(14)).ColorAndOpacity(FLinearColor::White)]];
 }
 } // namespace
 
@@ -861,7 +887,7 @@ TSharedRef<SWidget> UHyperspawnerWidget::RebuildWidget()
     const auto TitleBar = Surface(
         SNew(SHorizontalBox) +
             SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center).Padding(16, 0)[Text(Title, 18)] +
-            SHorizontalBox::Slot().AutoWidth()[SNew(SBox).WidthOverride(54).HeightOverride(42)[Action(FText::FromString(TEXT("×")), [this] { return Close(); })]],
+            SHorizontalBox::Slot().AutoWidth()[SNew(SBox).ToolTipText(NSLOCTEXT("Hyperspawner", "Close", "Close")).WidthOverride(54).HeightOverride(42)[Action(FText::FromString(TEXT("×")), [this] { return Close(); })]],
         Hex(TEXT("3E3E3E")), FMargin(0));
     // What it does now and what's picked; both update live.
     const auto Status = Surface(
@@ -905,7 +931,7 @@ TSharedRef<SWidget> UHyperspawnerWidget::RebuildWidget()
                                                                                 .HintText(bFluid ? NSLOCTEXT("Hyperspawner", "SearchHintFluid", "Search fluids") : NSLOCTEXT("Hyperspawner", "SearchHint", "Search items"))
                                                                                 .OnTextChanged_Lambda([this](const FText &Value) { Fill(Value.ToString()); })]] +
                       SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 12)[SNew(SBox).Visibility(PickerShown).HeightOverride(300)[Surface(
-                          SNew(SScrollBox) + SScrollBox::Slot()[SAssignNew(List, SVerticalBox)], Hex(TEXT("141414")), FMargin(4))]] +
+                          SNew(SScrollBox).ScrollWhenFocusChanges(EScrollWhenFocusChanges::InstantScroll) + SScrollBox::Slot()[SAssignNew(List, SVerticalBox)], Hex(TEXT("141414")), FMargin(4))]] +
                       SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 6)[Text(bSink ? (bFluid ? NSLOCTEXT("Hyperspawner", "LimitLabelFluid", "LIMIT (M³ PER MINUTE, 0 = NO LIMIT)")
                                                                                                     : NSLOCTEXT("Hyperspawner", "LimitLabel", "LIMIT (ITEMS PER MINUTE, 0 = NO LIMIT)"))
                                                                                              : bFluid ? NSLOCTEXT("Hyperspawner", "RateLabelFluid", "RATE (M³ PER MINUTE, 0 = AS FAST AS THE PIPE TAKES)")
@@ -952,9 +978,9 @@ void UHyperspawnerWidget::Fill(const FString &Filter)
         UTexture2D *Texture = UFGItemDescriptor::GetSmallIcon(Item);
         const auto &Brush = Icons.Add_GetRef(MakeShared<FSlateImageBrush>(Texture, FVector2D(32, 32)));
         List->AddSlot().AutoHeight().Padding(0, 0, 0, 2)
-            [SNew(SButton)
+            [SNew(SHyperspawnerButton)
                  .ButtonStyle(&ButtonStyle())
-                 .ButtonColorAndOpacity_Lambda([this, Item] { return Chosen == Item ? FicsitOrange : FLinearColor::White; })
+                 .ButtonColorAndOpacity_Lambda([this, Item] { return Chosen == Item ? ButtonOrange : ButtonGrey; })
                  .OnClicked_Lambda([this, Item] {
                      Chosen = Item;
                      return FReply::Handled();
@@ -966,6 +992,7 @@ void UHyperspawnerWidget::Fill(const FString &Filter)
 void UHyperspawnerWidget::NativeConstruct()
 {
     Super::NativeConstruct();
+    SetAllNavigationRules(EUINavigationRule::Wrap, NAME_None); // Tab stays in the window
     // Focus on the window, not the search box, so the Use key closes it straight away; click the box to type.
     SetKeyboardFocus();
 }
@@ -974,8 +1001,12 @@ FReply UHyperspawnerWidget::Apply()
 {
     // Not a number: leave the window open and the building as it is, so the text can be fixed.
     float PerMinute = 0.f;
-    if (!ParseRate(Rate ? Rate->GetText().ToString() : FString(), PerMinute))
+    if (Rate && !ParseRate(Rate->GetText().ToString(), PerMinute))
+    {
+        Rate->SetError(NSLOCTEXT("Hyperspawner", "NotANumber", "Type a number."));
+        FSlateApplication::Get().SetKeyboardFocus(Rate);
         return FReply::Handled();
+    }
     auto *Player = Cast<AFGPlayerController>(GetOwningPlayer());
     auto *Spawner = Cast<AHyperspawnerBuilding>(mInteractObject);
     if (auto *Remote = Player && Spawner ? Player->GetRemoteCallObjectOfClass<UHyperspawnerRemoteCallObject>() : nullptr)
@@ -1012,6 +1043,8 @@ FReply UHyperspawnerWidget::NativeOnPreviewKeyDown(const FGeometry &Geometry, co
     const bool bTyping = Focus && Focus->GetType() == FName(TEXT("SEditableText"));
     if (!Key.IsRepeat() && !bTyping && UFGInputLibrary::GetAbbreviatedKeyName(Pressed).EqualTo(UseKey(GetOwningPlayer())))
         return Close();
+    if (Pressed == EKeys::Tab) // the game leaves it out of its menus too
+        return FReply::Handled().SetNavigation(Key.IsShiftDown() ? EUINavigation::Previous : EUINavigation::Next, ENavigationGenesis::Keyboard);
     return Super::NativeOnPreviewKeyDown(Geometry, Key);
 }
 
