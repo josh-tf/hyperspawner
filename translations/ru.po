@@ -16,6 +16,11 @@ msgid "Cancel"
 msgstr "Отмена"
 
 #: Hyperspawner.cpp
+msgctxt "Hyperspawner,Close"
+msgid "Close"
+msgstr "Закрыть"
+
+#: Hyperspawner.cpp
 msgctxt "Hyperspawner,ConfigDescription"
 msgid "Your own game's preferences; they change nothing for other players."
 msgstr "Настройки только для вашей игры; на других игроков они не влияют."
@@ -154,6 +159,11 @@ msgstr "нет (всё, что подаёт труба)"
 msgctxt "Hyperspawner,NoLimitShort"
 msgid "No limit"
 msgstr "Без лимита"
+
+#: Hyperspawner.cpp
+msgctxt "Hyperspawner,NotANumber"
+msgid "Type a number."
+msgstr "Введите число."
 
 #: Hyperspawner.cpp
 msgctxt "Hyperspawner,Now"
