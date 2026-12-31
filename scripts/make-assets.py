@@ -3,8 +3,9 @@
 assets/PROVENANCE.md says where the meshes come from. Their material slots bind to the game's own factory and decal materials,
 and to a lamp of ours: green on the spawners, red on the sinks.
 """
-from pathlib import Path
 import json
+from pathlib import Path
+
 import unreal
 
 root = Path(__file__).resolve().parents[1] / "assets" / "models"
