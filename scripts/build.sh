@@ -28,7 +28,7 @@ done
 # After the content, which starts from an empty folder.
 python3 "$root/scripts/localize.py" --engine "$engine" --install "$dest"
 bash "$engine/Engine/Build/BatchFiles/RunUAT.sh" "-ScriptsForProject=$project" PackagePlugin "-project=$project" \
-    -DLCName=$plugin -clientconfig=Shipping -serverconfig=Shipping -utf8output -build -nocompileeditor \
+    "-DLCName=$plugin" -clientconfig=Shipping -serverconfig=Shipping -utf8output -build -nocompileeditor \
     -ubtargs=-MaxParallelActions=4 -platform=Win64 -server -serverplatform=Win64+Linux -merge
 version=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["SemVersion"])' "$root/$plugin/$plugin.uplugin")
 archived="$T/sml-project/Saved/ArchivedPlugins/$plugin"
